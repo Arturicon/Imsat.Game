@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.ServicesImpl.InteractionMahapps</id>
+    <version>2.2.0.249</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Services</projectUrl>
+    <description>Implementats IMessageServiceI, UserSelectService, GalaSoft.MvvmLight.Views.IDialogService using Mahapps flyouts</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.5.2">
+        <dependency id="Imsat.ServicesImpl.Wpf" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Checkable.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Behaviors.General" version="1.1.11" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Converters" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Theming.MahappsTheming" version="2.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.WpfUtils" version="1.1.2" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro.IconPacks" version="4.11.0" exclude="Build,Analyzers" />
+        <dependency id="MvvmLightLibs" version="5.4.1" exclude="Build,Analyzers" />
+        <dependency id="System.ValueTuple" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Imsat.ServicesImpl.Wpf" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="CommunityToolkit.Mvvm" version="7.0.1" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Checkable.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Behaviors.General" version="1.1.11" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Converters" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Theming.MahappsTheming" version="2.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.WpfUtils" version="1.1.2" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro.IconPacks" version="4.11.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.1">
+        <dependency id="Imsat.ServicesImpl.Wpf" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="CommunityToolkit.Mvvm" version="7.0.1" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Checkable.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Behaviors.General" version="1.1.11" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Converters" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Wpf.Theming.MahappsTheming" version="2.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.WpfUtils" version="1.1.2" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+        <dependency id="MahApps.Metro.IconPacks" version="4.11.0" exclude="Build,Analyzers" />
+        <dependency id="System.Management" version="7.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework=".NETCoreApp3.1">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+      <group targetFramework=".NETFramework4.5.2" />
+      <group targetFramework=".NETFramework4.6.1" />
+    </frameworkReferences>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Management" targetFramework=".NETFramework4.5.2, .NETFramework4.6.1" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

@@ -1,0 +1,167 @@
+﻿<metro:MetroWindow x:Class="Imsat.Game.WpfPresentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:view="clr-namespace:Imsat.Game.WpfPresentation.View"
+        xmlns:vm="clr-namespace:Imsat.Game.WpfPresentation.ViewModel"
+        xmlns:local="clr-namespace:Imsat.Game.WpfPresentation"
+        xmlns:metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:mahServiceView="clr-namespace:Imsat.ServicesImpl.InteractionMahapps.View;assembly=Imsat.ServicesImpl.InteractionMahapps"
+        xmlns:viewmodel="clr-namespace:Imsat.Game.WpfPresentation.ViewModel"
+        xmlns:myConverters="clr-namespace:Imsat.Game.WpfPresentation.Converters"
+        xmlns:type="clr-namespace:Imsat.Game.DTO;assembly=Imsat.Game.DTO"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        xmlns:converters="clr-namespace:Imsat.Wpf.Converters;assembly=Imsat.Wpf.Converters"
+                   xmlns:popupnotification="clr-namespace:Imsat.ServicesImpl.InteractionMahapps.PopupNotification;assembly=Imsat.ServicesImpl.InteractionMahapps"
+        xmlns:progressViewModel="clr-namespace:Imsat.ServicesImpl.ProgressViewModel;assembly=Imsat.ServicesImpl.ProgressViewModel"
+                   xmlns:servimplmahview="clr-namespace:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView;assembly=Imsat.ServicesImpl.InteractionMahapps"
+                   xmlns:wpfframenavigation="clr-namespace:Imsat.ServicesImpl.WpfFrameNavigation;assembly=Imsat.ServicesImpl.WpfFrameNavigation"
+                                      xmlns:fa="http://schemas.fontawesome.io/icons/"
+                   mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance {x:Type viewmodel:MainViewModel}, IsDesignTimeCreatable=False}" 
+                   WindowStartupLocation="CenterScreen"
+        Title="Отчет" Height="650"  x:Name="win"
+                  >
+    <metro:MetroWindow.InputBindings>
+        <KeyBinding Modifiers="Alt" Key="Q" Command="{Binding KeyInput.CmdKeyInput_T}"/>
+        <KeyBinding Modifiers="Alt" Key="W" Command="{Binding KeyInput.CmdKeyInput_W}"/>
+        <KeyBinding Modifiers="Alt" Key="E" Command="{Binding KeyInput.CmdKeyInput_E}"/>
+        <KeyBinding Modifiers="Alt" Key="R" Command="{Binding KeyInput.CmdKeyInput_R}"/>
+    </metro:MetroWindow.InputBindings>
+    <metro:MetroWindow.TaskbarItemInfo>
+        <TaskbarItemInfo x:Name="TaskbarItem" Description="{Binding ElementName=win,Path=Title,Mode=OneTime}" ProgressValue="{Binding Source={x:Static progressViewModel:ProgressServiceViewModel.Instance}, Path=Value}">
+            <TaskbarItemInfo.ProgressState>
+                <MultiBinding Converter="{x:Static converters:ProgressToTaskbarProgressStateConverter.Instance}" ConverterParameter="IsCompleted,IsRunning,IsIndeterminate">
+                    <Binding Source="{x:Static progressViewModel:ProgressServiceViewModel.Instance}" Path="IsCompleted"/>
+                    <Binding Source="{x:Static progressViewModel:ProgressServiceViewModel.Instance}" Path="IsRunning"/>
+                    <Binding Source="{x:Static progressViewModel:ProgressServiceViewModel.Instance}" Path="IsIndeterminate"/>
+                </MultiBinding>
+            </TaskbarItemInfo.ProgressState>
+        </TaskbarItemInfo>
+    </metro:MetroWindow.TaskbarItemInfo>
+    <metro:MetroWindow.Style>
+        <Style TargetType="metro:MetroWindow">
+            <Setter Property="Height" Value="720"/>
+            <Setter Property="Width" Value="1450"/>
+            <Setter Property="MinWidth" Value="1000"/>
+            <Setter Property="MinHeight" Value="720"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <!--<Setter Property="AllowsTransparency" Value="True"/>-->
+            <Setter Property="ShowActivated" Value="True"/>
+        </Style>
+    </metro:MetroWindow.Style>
+    <metro:MetroWindow.Resources>
+        <Style x:Key="FlyoutStyle" TargetType="{x:Type metro:Flyout}">
+            <Setter Property="IsPinned" Value="False"/>
+            <Setter Property="Position" Value="Right"/>
+            <Setter Property="Width" Value="300"/>
+            <EventSetter Event="Button.Click" Handler="CloseFlyout"/>
+            <EventSetter Event="MenuItem.Click" Handler="CloseFlyout"/>
+            <EventSetter Event="UIElement.PreviewKeyDown" Handler="CloseFlyoutByEscape"/>
+        </Style>
+        <Style x:Key="FlyoutStyleNoCloseByButton" TargetType="{x:Type metro:Flyout}">
+            <Setter Property="IsPinned" Value="False"/>
+            <Setter Property="Position" Value="Right"/>
+            <Setter Property="Width" Value="300"/>
+            <EventSetter Event="MenuItem.Click" Handler="CloseFlyout"/>
+            <EventSetter Event="UIElement.PreviewKeyDown" Handler="CloseFlyoutByEscape"/>
+        </Style>
+        <DataTemplate DataType="{x:Type vm:GameModelVM}">
+            <view:Uc_ResultStatistics/>
+        </DataTemplate>
+
+    </metro:MetroWindow.Resources>
+    <metro:MetroWindow.Flyouts>
+        <metro:FlyoutsControl x:Name="FlyoutsHost">
+            <metro:FlyoutsControl.Resources>
+                <Style TargetType="{x:Type metro:Flyout}" BasedOn="{StaticResource FlyoutStyle}"/>
+            </metro:FlyoutsControl.Resources>
+
+
+            <metro:Flyout x:Name="SelectByUserFlyout" x:FieldModifier="public" IsModal="True" IsOpen="false" Position="Left" MinWidth="200">
+                <mahServiceView:UserSelectFlyoutView Margin="5"/>
+            </metro:Flyout>
+
+            <metro:Flyout x:Name="ThemeFlyout"  Header="Тема" Style="{StaticResource FlyoutStyleNoCloseByButton}">
+                <servimplmahview:DefaultSettingsView DataContext="{Binding Source={x:Static viewmodel:AppSettingsViewModel.Instance},Mode=OneWay}" Margin="5"/>
+            </metro:Flyout>
+
+
+        </metro:FlyoutsControl>
+    </metro:MetroWindow.Flyouts>
+    <metro:MetroWindow.LeftWindowCommands>
+        <metro:WindowCommands>
+            <StackPanel Orientation="Horizontal"  >
+                <TextBlock Text="{Binding Version}"/>
+                <Button Command="{Binding CmdOpenFile}" Visibility="{Binding IsDebug, Converter={x:Static converters:V.CollapsedIfFalse}}" ToolTip="Открыть">
+                    <iconPacks:PackIconMaterial  VerticalAlignment="Center" Kind="File"/>
+                </Button>
+                <Button Command="{Binding CmdCleanMembers}" ToolTip="Отчистить" Visibility="{Binding IsDebug, Converter={x:Static converters:V.CollapsedIfFalse}}">
+                    <iconPacks:PackIconFontAwesome  VerticalAlignment="Center" Kind="EraserSolid"/>
+                </Button>
+                <!--<Button Command="{Binding CmdUpdateData}"  ToolTip="Обновить данные">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Style="{DynamicResource IconSizes4}" Grid.Column="0" Kind="Update"/>
+                </Button>-->
+                <Button Command="{Binding CmdCalculateGameResult}"  ToolTip="Рассчитать статистику" Visibility="{Binding IsDebug, Converter={x:Static converters:V.CollapsedIfFalse}}">
+                    <iconPacks:PackIconTypicons VerticalAlignment="Center" Kind="MediaPlay"/>
+                </Button>
+                <Button Command="{Binding CmdLoadFromBase}"  ToolTip="Загрузить листы из базы" Visibility="{Binding IsDebug, Converter={x:Static converters:V.CollapsedIfFalse}}">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="ArchiveArrowDownOutline"/>
+                </Button>
+                <Button Command="{Binding CmdShowElementSettings}"  ToolTip="Изменить исходные данные">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="ApplicationEditOutline"/>
+                </Button>
+                <Button Command="{Binding CmdUpdateData}" ToolTip="Обновить данные" Visibility="Collapsed">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="Update"/>
+                </Button>
+                <Button Command="{Binding CmdShowSystemSettings}" ToolTip="Настройки">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="CogOutline"/>
+                </Button>
+                <Button Command="{Binding CmdEditOrderRules}" ToolTip="Редактировать правила">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="Read"/>
+                </Button>
+                <Button Command="{Binding CmdTestServer}" ToolTip="Сервер-тест">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="AccountBoxOutline"/>
+                </Button>
+
+                <!--<Button Content="Step" Click="ProgressStepClick"></Button>
+                <Button Content="Indeterminate" Click="ProgressIndeterminateClick"></Button>-->
+            </StackPanel>
+        </metro:WindowCommands>
+    </metro:MetroWindow.LeftWindowCommands>
+    <metro:MetroWindow.RightWindowCommands>
+        <metro:WindowCommands>
+            <ToggleButton IsChecked="{Binding ElementName=ThemeFlyout,Path=IsOpen,Mode=TwoWay}" Margin="5,0,5,0" ToolTip="Отображение">
+                <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="SettingsHelper"/>
+
+            </ToggleButton>
+        </metro:WindowCommands>
+    </metro:MetroWindow.RightWindowCommands>
+
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <StatusBar DockPanel.Dock="Bottom">
+                <view:StatusBarProgressView/>
+            </StatusBar>
+
+            <Grid >
+                <Grid.RowDefinitions>
+                    <!--<RowDefinition Height="auto"/>-->
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Content="{Binding GameStatisticsVM}" />
+                <Viewbox Margin="10 0" Width="80">
+                    <fa:ImageAwesome Icon="Spinner" Spin="True" Height="48" Width="48" Visibility="{Binding IsLoading, Converter={x:Static converters:V.CollapsedIfFalse}}"/>
+                </Viewbox>
+            </Grid>
+        </DockPanel>
+        <Grid Grid.RowSpan="2" Width="300" MinHeight="60" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <popupnotification:SinglePopupNotificationControl x:Name="NotifyControl"/>
+        </Grid>
+    </Grid>
+
+</metro:MetroWindow>
+

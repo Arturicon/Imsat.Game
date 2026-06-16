@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="Imsat.Game.WpfPresentation.View.Uc_ParamTable"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:s="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Name="uc">
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ListBox x:Name="listDataTransfer"  ItemsSource="{Binding TableParamData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="Collapsed"/>
+        <DataGrid Grid.Row="0" x:Name="dataGrid1" ColumnWidth="auto"  AutoGenerateColumns="True" IsReadOnly="True" ItemsSource="{Binding Results}"  DataContext="{Binding ElementName=uc}"/>
+        <Button Grid.Row="1" Content="Выгрузить" Width="200" VerticalAlignment="Bottom" HorizontalAlignment="Right" Command="{Binding CmdWordUnload}"/>
+    </Grid>
+</UserControl>

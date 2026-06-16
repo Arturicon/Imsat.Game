@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>IMSAT.Ungred.Extencions.Core</id>
+    <version>1.1.7</version>
+    <authors>(Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/Ungred-Developers/Ungred-Automation/Ungred.Extensions.Net</projectUrl>
+    <description>ядро расширений Ungred</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="IMSAT.Log" version="1.1.0" exclude="Build,Analyzers" />
+        <dependency id="IMSAT.UngredLog" version="1.1.5" exclude="Build,Analyzers" />
+        <dependency id="Interop.Ungred" version="1.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

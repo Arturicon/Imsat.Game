@@ -1,0 +1,1 @@
+dotnet restore Imsat.Game.sln --configfile nuget.local.restore.config

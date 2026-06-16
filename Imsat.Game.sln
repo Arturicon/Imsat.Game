@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11801.241 oobstable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestProject", "TestProject\TestProject.csproj", "{2314E349-7043-4AC6-9536-F793189680E1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imsat.Game.WpfPresentation", "Imsat.Game.WpfPresentation\Imsat.Game.WpfPresentation.csproj", "{3E4BD06E-9350-48DB-A2F8-02EB488FEC03}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imsat.WordFormat", "Imsat.WordFormat\Imsat.WordFormat.csproj", "{22ACFCF8-C652-4799-9CA4-BBD68E6F1B1A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imsat.Game.Server", "Imsat.Game.Server\Imsat.Game.Server.csproj", "{B77AEA62-EDD1-4EA4-9D10-4EA9DD0231CC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{90CE0363-8E02-419B-8557-34D083004D1E}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+		Notes.txt = Notes.txt
+		ReadMe.txt = ReadMe.txt
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imsat.Game.DTO", "Imsat.Game.DTO\Imsat.Game.DTO.csproj", "{01EC3D09-2776-4F70-A947-0368F338886A}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "imsat.game.frontend", "Imsat.Game.Frontend\imsat.game.frontend.esproj", "{1E8294B5-6F33-4E5F-A327-2067C44704A0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2314E349-7043-4AC6-9536-F793189680E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2314E349-7043-4AC6-9536-F793189680E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2314E349-7043-4AC6-9536-F793189680E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2314E349-7043-4AC6-9536-F793189680E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E4BD06E-9350-48DB-A2F8-02EB488FEC03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E4BD06E-9350-48DB-A2F8-02EB488FEC03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E4BD06E-9350-48DB-A2F8-02EB488FEC03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E4BD06E-9350-48DB-A2F8-02EB488FEC03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22ACFCF8-C652-4799-9CA4-BBD68E6F1B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22ACFCF8-C652-4799-9CA4-BBD68E6F1B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22ACFCF8-C652-4799-9CA4-BBD68E6F1B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22ACFCF8-C652-4799-9CA4-BBD68E6F1B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B77AEA62-EDD1-4EA4-9D10-4EA9DD0231CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B77AEA62-EDD1-4EA4-9D10-4EA9DD0231CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B77AEA62-EDD1-4EA4-9D10-4EA9DD0231CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B77AEA62-EDD1-4EA4-9D10-4EA9DD0231CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01EC3D09-2776-4F70-A947-0368F338886A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01EC3D09-2776-4F70-A947-0368F338886A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01EC3D09-2776-4F70-A947-0368F338886A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01EC3D09-2776-4F70-A947-0368F338886A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E8294B5-6F33-4E5F-A327-2067C44704A0}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {39270D8B-A0DE-41E1-9BB1-74587C802ACA}
+	EndGlobalSection
+EndGlobal

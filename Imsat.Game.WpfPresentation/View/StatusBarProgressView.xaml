@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="Imsat.Game.WpfPresentation.View.StatusBarProgressView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:progressViewModel="clr-namespace:Imsat.ServicesImpl.ProgressViewModel;assembly=Imsat.ServicesImpl.ProgressViewModel"
+             mc:Ignorable="d" 
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:converters="clr-namespace:Imsat.Wpf.Converters;assembly=Imsat.Wpf.Converters"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <ItemsControl Margin="-5,0,0,0"  ItemsSource="{Binding Source={x:Static progressViewModel:ProgressServiceViewModel.Instance}, Path=Items}">
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type progressViewModel:ProgressBaseViewModel}">
+                    <Border Margin="5,0,0,0" Background="{DynamicResource MahApps.Brushes.Accent}" Padding="3,2,3,2">
+                        <StackPanel  Orientation="Horizontal" >
+                            <TextBlock VerticalAlignment="Center"  Text="{Binding Title,Mode=OneWay}"/>
+                            <Grid MinWidth="100"  Margin="2,0,0,0">
+                                <metro:MetroProgressBar Foreground="{DynamicResource MahApps.Brushes.Gray10}" VerticalAlignment="Stretch" Value="{Binding Value,Mode=OneWay,Converter={x:Static converters:DoubleMultiplexConverter.Instance}, ConverterParameter=100}" IsIndeterminate="{Binding IsIndeterminate,Mode=OneWay}"/>
+                                <TextBlock Margin="2,0,0,0" VerticalAlignment="Center" Text="{Binding Message,Mode=OneWay}"/>
+                            </Grid>
+                            <Button Command="{Binding CmdCancel}" Margin="2,0,0,0" Style="{DynamicResource MahApps.Styles.Button.Chromeless}" Visibility="{Binding IsCancellationAvaliable,Converter={x:Static converters:V.CollapsedIfFalse}}">
+                                <iconPacks:PackIconMaterial   VerticalAlignment="Center" Style="{DynamicResource IconSizes4}"  Kind="Cancel"/>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                    
+
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </Grid>
+    
+
+</UserControl>

@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="Imsat.Game.WpfPresentation.View.Uc_ResultStatistics"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:view="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:vm="clr-namespace:Imsat.Game.WpfPresentation.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Name="uc">
+    
+    <Grid >
+        <TabControl>
+            <TabItem Header="Сводная">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="3"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <view:Uc_ReportSummary Grid.Column="0" DataContext="{Binding ReportSummaryVm}" Visibility="{Binding ElementName=uc, Path=DataContext.IsPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    <GridSplitter Grid.Column="1"/>
+                    <view:Uc_GameManagerPanel Grid.Column="2"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Показатели" >
+                <view:Uc_ParamTables DataContext="{Binding ReportParamVm}" Visibility="{Binding ElementName=uc, Path=DataContext.IsPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </TabItem>
+            <TabItem Header="Новые показатели" >
+                <view:Uc_ParamTables DataContext="{Binding ReportNewParamVm}" Visibility="{Binding ElementName=uc, Path=DataContext.IsPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </TabItem>
+            <!--<TabItem Header="Счет" >
+                <view:Uc_RankingReport DataContext="{Binding ReportRankingVm}"/>
+            </TabItem>-->
+            <TabItem Header="Детализация">
+                <view:Uc_MistakeStatistics Visibility="{Binding IsPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </TabItem>
+            <TabItem Header="Привязки">
+                <view:Uc_DefectOperationStatistics Visibility="{Binding IsPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </TabItem>            
+        </TabControl>
+        
+    </Grid>
+</UserControl>

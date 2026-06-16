@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Imsat.Checkable.ViewModel</name>
+    </assembly>
+    <members>
+        <member name="P:Imsat.Collections.ObjectModel.CheckContextViewModel`2.CmdCheckItem">
+            <summary>
+            Выделить конкретный элемент
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.CheckContextViewModel`2.CmdUncheckItem">
+            <summary>
+            Снять выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.CheckContextViewModel`2.CmdUncheckAll">
+            <summary>
+            Снять выделение со всех элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.CheckContextViewModel`2.CmdCheckAll">
+            <summary>
+            Выделить все элементы
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.CheckContextViewModel`2.Commands">
+            <summary>
+            Список групповых комманд: Выделить все и снять выделение со всех
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdCheckItem">
+            <summary>
+            Выделить элемент
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdUncheckItem">
+            <summary>
+            Снять выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdToggleItem">
+            <summary>
+            Снять выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdUncheckAll">
+            <summary>
+            Снять выделение со всех элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdCheckAll">
+            <summary>
+            Выделить все элементы
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.Commands">
+            <summary>
+            Список групповых комманд: Выделить все и снять выделение со всех
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdCheckRange">
+            <summary>
+            Выделить группу элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdUncheckRange">
+            <summary>
+            Снять выделение с группы элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel.CmdToggleRange">
+            <summary>
+            Обратить выделение у группы элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdCheckItem">
+            <summary>
+            Выделить элемент
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdUncheckItem">
+            <summary>
+            Снять выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdToggleItem">
+            <summary>
+            Обратить выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdUncheckAll">
+            <summary>
+            Снять выделение со всех элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdCheckAll">
+            <summary>
+            Выделить все элементы
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.Commands">
+            <summary>
+            Список групповых комманд: Выделить все и снять выделение со всех
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdCheckRange">
+            <summary>
+            Выделить группу элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdUncheckRange">
+            <summary>
+            Снять выделение с группы элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.Collections.ObjectModel.ICheckContextViewModel`2.CmdToggleRange">
+            <summary>
+            Обратить выделение у группы элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.CmdCheckItem">
+            <summary>
+            Выделить конкретный элемент
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.CmdUncheckItem">
+            <summary>
+            Снять выделение с конкретного элемента
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.CmdCheckNone">
+            <summary>
+            Снять выделение со всех элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.CmdCheckAll">
+            <summary>
+            Выделить все элементы
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.Commands">
+            <summary>
+            Список групповых комманд: Выделить все и снять выделение со всех
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.CheckedItems">
+            <summary>
+            Коллекция выделенных элементов
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.Source">
+            <summary>
+            Коллекция-источник элементов для выделения
+            </summary>
+        </member>
+        <member name="P:Imsat.ComponentModel.CheckedCollectionExtension`1.Mode">
+            <summary>
+            Режим выделения
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,58 @@
+﻿<metro:MetroWindow x:Class="Imsat.Game.WpfPresentation.View.Win_MembersElementSettings"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+        xmlns:metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:vm="clr-namespace:Imsat.Game.WpfPresentation.ViewModel.Settings" 
+                   xmlns:popupnotification="clr-namespace:Imsat.ServicesImpl.InteractionMahapps.PopupNotification;assembly=Imsat.ServicesImpl.InteractionMahapps"
+                   mc:Ignorable="d"                
+                   WindowStartupLocation="CenterScreen"
+        Topmost="False"
+        Title="Изменения исходных данных" Height="600"  
+        MaxWidth="800" Width="800" MinWidth="800"
+        MinHeight="600">
+
+    <metro:MetroWindow.Resources>
+        <DataTemplate DataType="{x:Type vm:MemeberInitialDataVM}">
+            <local:Uc_MemberInitSetting/>
+        </DataTemplate>
+        <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button}">
+            <Setter Property="Width" Value="90"/>
+        </Style>
+    </metro:MetroWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" DockPanel.Dock="Left">
+            <Button Content="Сохранить" Command="{Binding CmdSaveSettings}" ToolTip="Сохранить настройки"/>
+            <Button Content="Выгрузить" Command="{Binding CmdUnloadSettings}" ToolTip="Сохранить настройки"/>
+            <Button Content="Загрузить" Command="{Binding CmdLoadSettings}" ToolTip="Загрузить настройки"/>
+            <Button Content="Общий сброс" Command="{Binding CmdResetAll}" ToolTip="Сброс настроек всех команд"/>
+            <Button Content="Сброс"  Command="{Binding CmdReset}" ToolTip="Сброс настроек выбранной команды"/>
+            <Button Width="auto" Command="{Binding CmdSettingUseForAll}" Content="Примить ко всем" ToolTip="Применить настройки выбранной команды ко всем командам"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0 5 0 0">
+            <GroupBox Header="Участники">
+                <ListBox DockPanel.Dock="Left" Width="auto" x:Name="list" ItemsSource="{Binding MemberInitDataVMs}" SelectedItem="{Binding SelectedData}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding MemberName}" Margin="0 0 5 0"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+
+            <ContentPresenter DockPanel.Dock="Top" Content="{Binding SelectedData}" />
+        </DockPanel>
+        <Grid Grid.RowSpan="2" Width="300" MinHeight="100" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <popupnotification:SinglePopupNotificationControl x:Name="NotifyControl"/>
+        </Grid>
+    </Grid>
+</metro:MetroWindow>

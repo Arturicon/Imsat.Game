@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Formats.Udx</id>
+    <version>1.0.18</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/imsat.formats</projectUrl>
+    <description>Объектная модель формата udx</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="Imsat.Formats.XmlNamespaces" version="1.0.15" exclude="Build,Analyzers" />
+        <dependency id="Imsat.CodeDesign" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="System.ValueTuple" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Formats.XmlNamespaces" version="1.0.15" exclude="Build,Analyzers" />
+        <dependency id="Imsat.CodeDesign" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="System.ValueTuple" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

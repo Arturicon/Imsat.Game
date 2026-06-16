@@ -1,0 +1,143 @@
+﻿<metro:MetroWindow x:Class="Imsat.Game.WpfPresentation.View.Win_SystemSetttings"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+                           xmlns:converters="clr-namespace:Imsat.Wpf.Converters;assembly=Imsat.Wpf.Converters"
+                   xmlns:popupnotification="clr-namespace:Imsat.ServicesImpl.InteractionMahapps.PopupNotification;assembly=Imsat.ServicesImpl.InteractionMahapps"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+                   ResizeMode="NoResize"
+        Title="Настройки" Height="583"  Width="500" >
+
+    <metro:MetroWindow.Resources>
+        
+        <!--<Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+        </Style>-->
+        <Style BasedOn="{StaticResource MahApps.Styles.TextBox}" TargetType="TextBox">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+    </metro:MetroWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Header="Стадия игры">
+            <local:Uc_PhaseRound/>
+        </GroupBox>
+        <GroupBox Visibility="Collapsed" Grid.Row="1" Header="Автообновление">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.4*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Включить" VerticalAlignment="Center"/>
+                <metro:ToggleSwitch Grid.Column="2" IsOn="{Binding UpdateTimerIsOn}" />
+                <TextBlock Text="Время обновления" Grid.Row="2" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="2" Grid.Row="2" ToolTip="Минут"
+                          Text="{Binding UpdateTime}" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="2" Header="Сводная таблица">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.4*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Время подсветки" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="2"  ToolTip="Секунд"
+                          Text="{Binding HighlightTime}" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="3" Header="Игровой таймер">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.4*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Время раунда" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="2"  ToolTip="Минут"
+                          Text="{Binding GameTime}" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="4" Header="Показ критических ошибок">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.5*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Перерыв между показами" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1"   Background="Transparent" ToolTip="Минут"
+                          Text="{Binding VideoTimeOut}" />
+                <TextBlock Text="Количество видео за показ" Grid.Row="2" VerticalAlignment="Center"/>
+                <!--<TextBox Grid.Column="1" Grid.Row="1"  Background="Transparent" BorderBrush="Transparent"  ToolTip="Минут"
+                          Text="{Binding CountOfVideo}" />-->
+                <Slider Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" Value="{Binding CountOfVideo}" Minimum="0" Maximum="4" SelectionStart="0" 
+                    IsSelectionRangeEnabled="True" Width="100" TickPlacement="BottomRight" IsMoveToPointEnabled="True" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="5" Header="Нормы расчетных покателей">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Text="Времени от явки локомотивной бригады до отправления с поездом"/>
+                <TextBlock Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Text="Средний простой поезда на станции"/>
+                <TextBlock Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" Text="Средний простой местного вагона"/>
+                <TextBlock Grid.Column="0" Grid.Row="3" VerticalAlignment="Center" Text="Средний простой транзитного вагона без переработки"/>
+                <TextBlock Grid.Column="0" Grid.Row="4" VerticalAlignment="Center" Text="Временя от прибытия локомотивной бригады с поездом до сдачи ТПС"/>
+                <TextBlock Grid.Column="0" Grid.Row="5" VerticalAlignment="Center" Text="План по погрузке"/>
+                <TextBlock Grid.Column="0" Grid.Row="6" VerticalAlignment="Center" Text="План по выгрузке"/>
+                <TextBox Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" Text="{Binding LoceCrewEfficiencyStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" Text="{Binding DowntimeStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center" Text="{Binding DowntimeOfLocalTrainsStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center" Text="{Binding DowntimeOfUsualTrainsStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center" Text="{Binding CrewEfficiencyTPCStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center" Text="{Binding LoadingStandard}"/>
+                <TextBox Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center" Text="{Binding UnloadingStandard}"/>
+            </Grid>
+        </GroupBox>
+        <StackPanel Orientation="Horizontal" Grid.Row="6" >
+            <Button Width="150" Content="Сохранить" Command="{Binding CmdSave}"/>
+            <Button Width="150" Content="Сбросить" Command="{Binding CmdReset}"/>
+        </StackPanel>
+        <Grid Grid.RowSpan="7" Width="300" MinHeight="100" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <popupnotification:SinglePopupNotificationControl x:Name="NotifyControl"/>
+        </Grid>
+    </Grid>
+</metro:MetroWindow>

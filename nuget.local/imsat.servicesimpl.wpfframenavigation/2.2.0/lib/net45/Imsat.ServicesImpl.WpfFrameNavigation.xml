@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Imsat.ServicesImpl.WpfFrameNavigation</name>
+    </assembly>
+    <members>
+        <member name="T:Imsat.ServicesImpl.WpfFrameNavigation.NavigationServiceControl">
+            <summary>
+            Interaction logic for NavigationServiceControl.xaml
+            </summary>
+            <summary>
+            NavigationServiceControl
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.WpfFrameNavigation.NavigationServiceControl.#ctor">
+            <summary>
+            Реализация навигации WPF
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.WpfFrameNavigation.NavigationServiceControl.NavigateToResult``1(System.String,System.Boolean)">
+            <summary>
+            Navigates to result without parameter
+            </summary>
+            <typeparam name="T">type of returning result</typeparam>
+            <param name="path">naigation path</param>
+            <param name="transparent">if this ask need another ask, then set it to true, to hide back navigation via this ask</param>
+            <returns></returns>
+        </member>
+        <member name="M:Imsat.ServicesImpl.WpfFrameNavigation.NavigationServiceControl.NavigateToResult``2(System.String,``1,System.Boolean)">
+            <summary>
+            Navigates to result with parameter
+            </summary>
+            <typeparam name="T">type of returning result</typeparam>
+            <typeparam name="TParam">type of parameter</typeparam>
+            <param name="path">naigation path</param>
+            <param name="parameter">parameter value</param>
+            <param name="transparent">if this ask need another ask, then set it to true, to hide back navigation via this ask</param>
+            <returns></returns>
+        </member>
+        <member name="M:Imsat.ServicesImpl.WpfFrameNavigation.NavigationServiceControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>

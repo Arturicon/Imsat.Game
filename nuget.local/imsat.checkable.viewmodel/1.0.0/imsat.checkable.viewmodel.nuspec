@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Checkable.ViewModel</id>
+    <version>1.0.0</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Ex40</projectUrl>
+    <description>Part of PowerPack</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="Imsat.Checkable.Model" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Headered.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="MvvmLightLibs" version="5.3.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Checkable.Model" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Headered.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="MvvmLightLibs" version="5.4.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Checkable.Model" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Headered.ViewModel" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="MvvmLightLibsStd10" version="5.4.1.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="PresentationCore" targetFramework=".NETFramework4.0" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

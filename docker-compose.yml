@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:15.3
+    environment:
+      POSTGRES_PASSWORD: test
+      POSTGRES_USER: test
+      POSTGRES_DB: czt-game-docker
+    volumes:
+      - database:/var/lib/postgresql/data
+      
+  app:
+    ports:
+      - 8080:80
+    build: .
+    environment:
+      ConnectionStrings__PostgresConnection: "Server=postgres;Port=5432;Database=czt-game-docker;User ID=test;Password=test;"
+volumes: 
+  database:

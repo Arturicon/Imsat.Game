@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Vtd.NodeJsNative</id>
+    <version>1.4.6</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/undergroundcoders/imsat.vtd</projectUrl>
+    <description>Нативное втд api для работы с web-сервисом на nodejs</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="Imsat.Vtd.Workaround" version="1.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Api.NodejsSqlProxy" version="1.2.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Vtd.Workaround" version="1.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Api.NodejsSqlProxy" version="1.2.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Imsat.Vtd.Workaround" version="1.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Api.NodejsSqlProxy" version="1.2.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net6.0">
+        <dependency id="Imsat.Vtd.Workaround" version="1.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Api.NodejsSqlProxy" version="1.2.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Vtd.Workaround" version="1.2.2" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Api.NodejsSqlProxy" version="1.2.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

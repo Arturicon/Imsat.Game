@@ -1,0 +1,302 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Imsat.ServicesImpl.InteractionMahapps</name>
+    </assembly>
+    <members>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.BreadCrumbsHorizontalView">
+            <summary>
+            Логика взаимодействия для BreadCrumbsHorizontalView.xaml
+            </summary>
+            <summary>
+            BreadCrumbsHorizontalView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.BreadCrumbsHorizontalView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.LicenceCheck.LicenceDialog">
+            <summary>
+            Interaction logic for LicenceDialog.xaml
+            </summary>
+            <summary>
+            LicenceDialog
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.LicenceCheck.LicenceDialog.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.OkCancelFlyoutView">
+            <summary>
+            Interaction logic for OkCancelFlyoutView.xaml
+            </summary>
+            <summary>
+            OkCancelFlyoutView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.OkCancelFlyoutView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.OkFlyoutView">
+            <summary>
+            Interaction logic for OkFlyoutView.xaml
+            </summary>
+            <summary>
+            OkFlyoutView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.OkFlyoutView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.PopupNotification.SinglePopupNotificationControl">
+            <summary>
+            Interaction logic for PopupNotificationControl.xaml
+            </summary>
+            <summary>
+            SinglePopupNotificationControl
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.PopupNotification.SinglePopupNotificationControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Amber">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Blue">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Brown">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Cobalt">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.ColorScheme">
+            <summary>
+              Looks up a localized string similar to Color scheme.
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Crimson">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Cyan">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Dark">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Emerald">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Green">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Indigo">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Light">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Lime">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Magneta">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Mauve">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Olive">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Orange">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Pink">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Purple">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Red">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Sienna">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Steel">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Taupe">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Teal">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Theme">
+            <summary>
+              Looks up a localized string similar to Theme.
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Violet">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Imsat.ServicesImpl.InteractionMahapps.Properties.Resources.Yellow">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.AppearanceSettingsView">
+            <summary>
+            Interaction logic for AppearanceSettingsView.xaml
+            </summary>
+            <summary>
+            AppearanceSettingsView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.AppearanceSettingsView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.DefaultSettingsView">
+            <summary>
+            Interaction logic for DefaultSettingsView.xaml
+            </summary>
+            <summary>
+            DefaultSettingsView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.DefaultSettingsView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.ThemeSettingsView">
+            <summary>
+            Interaction logic for ThemeSettingsView1.xaml
+            </summary>
+            <summary>
+            ThemeSettingsView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.ServImplMahView.ThemeSettingsView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.View.CustomCardView">
+            <summary>
+            Логика взаимодействия для CustomCardView.xaml
+            </summary>
+            <summary>
+            CustomCardView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.View.CustomCardView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.View.ProprtiesView">
+            <summary>
+            Логика взаимодействия для ProprtiesView.xaml
+            </summary>
+            <summary>
+            ProprtiesView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.View.ProprtiesView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Imsat.ServicesImpl.InteractionMahapps.View.UserSelectFlyoutView">
+            <summary>
+            Interaction logic for UserSelectFlyoutView.xaml
+            </summary>
+            <summary>
+            UserSelectFlyoutView
+            </summary>
+        </member>
+        <member name="M:Imsat.ServicesImpl.InteractionMahapps.View.UserSelectFlyoutView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>

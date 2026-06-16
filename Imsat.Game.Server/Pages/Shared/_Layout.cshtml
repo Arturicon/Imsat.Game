@@ -1,0 +1,130 @@
+﻿@using Microsoft.AspNetCore.Http;
+@using System.Security.Claims;
+@inject IHttpContextAccessor HttpContextAccessor;
+@inject Microsoft.Extensions.Hosting.IHostingEnvironment HostingEnvirionment;
+@{
+    var isAdmin = HttpContextAccessor.HttpContext?.User?.HasClaim(ClaimTypes.Role, "Admin") == true;
+    var displayUsername = HttpContextAccessor.HttpContext?.User?.Claims.FirstOrDefault(x => x.Type == ClaimTypes.Name)?.Value ?? (isAdmin ? "Админ" : "Пользователь");
+    var isDev = HostingEnvirionment.IsDevelopment();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Imsat.Game.Server</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Imsat.Game.Server.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="container-fluid border-bottom">
+        <div class="container">
+            <nav class="navbar navbar-expand-sm">
+                <div class="container-fluid">
+                    <a id="logo" asp-area="" asp-page="/Index" class="navbar-brand text-dark text-decoration-none"><span class="fs-4">ЦЗТ ИГРА</span></a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                        @*<span class="userIcon"></span>*@
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                        <ul class="navbar-nav">                            
+                            <li class="nav-item"><a asp-area="" asp-page="/Index" class="nav-link @(ViewContext.RouteData.Values["page"].ToString() == "/Index" ? "active" : "")">Игры</a></li>
+                            <li class="nav-item"><a asp-area="" asp-page="/Directories" class="nav-link @(ViewContext.RouteData.Values["page"].ToString() == "/Directories" ? "active" : "")">Директории</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(ViewContext.RouteData.Values["page"].ToString() == "/Launch" ? "active" : "")"
+                                   role="button" data-bs-toggle="dropdown" aria-expanded="false" asp-area="">Запуск</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="" asp-page="/Launch">Сводная</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">Показатели</a></li>
+                                    <li><a class="dropdown-item" href="#">Новые показатели</a></li>
+                                    <li><a class="dropdown-item" href="#">Детализация</a></li>
+                                    <li><a class="dropdown-item" href="#">Привязки</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" )">@(displayUsername)</a></li>
+                            <li class="nav-item"><a href="/Account/Logout" class="nav-link active" )">Выход</a></li>
+                            <li class="nav-item d-flex align-items-center userIcon" style="margin-left: 5px; margin-right: 5px">
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            @*<header class="d-flex flex-wrap justify-content-between py-3 mb-4 border-bottom">
+            $1$<a id="logo" asp-area="" asp-page="/Index" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+            <span class="fs-4">ЦЗТ ИГРА</span>
+            </a>#1#
+
+            <ul class="nav nav-pills">
+            <li class="nav-item"><a asp-area="" asp-page="/Index" class="nav-link @(ViewContext.RouteData.Values["page"].ToString() == "/Index" ? "active" : "")">Игры</a></li>
+            <li class="nav-item"><a asp-area="" asp-page="/Directories" class="nav-link @(ViewContext.RouteData.Values["page"].ToString() == "/Directories" ? "active" : "")">Директории</a></li>
+            <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle @(ViewContext.RouteData.Values["page"].ToString() == "/Launch" ? "active" : "")"
+            id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Запуск</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" asp-area="" asp-page="/Launch">Сводная</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Показатели</a></li>
+            <li><a class="dropdown-item" href="#">Новые показатели</a></li>
+            <li><a class="dropdown-item" href="#">Детализация</a></li>
+            <li><a class="dropdown-item" href="#">Привязки</a></li>
+            </ul>
+            </li>
+            <li class="nav-item d-flex justify-content-center align-items-center userIcon" style="margin-left: 5px; margin-right: 5px">
+
+            </li>
+            </ul>
+            </header>*@
+        </div>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - ЦЗТ ИГРА @(isDev ? " - Developement envirionment" : "")
+        </div>
+        
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        document.onload = changeUserIcon('@isAdmin');
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("ul.navbar-nav > li > a").on("click", addToken);
+            $("ul.dropdown-menu > li > a").on("click", addToken);
+            $("#logo").on("click", addToken);
+        });
+        function addToken(e) {
+            e.preventDefault();
+            let link = $(this);
+            if (link.hasClass('dropdown-toggle')) return;
+            window.location.href = link.attr("href");// + "?token=adminToken";
+        }
+    </script>
+
+    <script src="~/js/ekptdComponent.js" asp-append-version="true"></script>
+    <script src="~/js/gamePlanComponent.js" asp-append-version="true"></script>
+    <script src="~/js/trainingsComponent.js" asp-append-version="true"></script>
+    <script src="~/js/helper.js" asp-append-version="true"></script>
+
+ 
+    <script src="~/js/registrationComponent.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

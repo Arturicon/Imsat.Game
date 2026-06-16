@@ -1,0 +1,552 @@
+﻿<UserControl x:Class="Imsat.Game.WpfPresentation.View.OrderRulesModelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:orderrules="clr-namespace:Imsat.Game.WpfPresentation.ViewModel.OrderRules"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{x:Static orderrules:DesignTimeOrderRules.Test}"
+             xmlns:localbehaviors="clr-namespace:Imsat.Game.WpfPresentation.LocalBehaviors"
+             xmlns:localconverters="clr-namespace:Imsat.Game.WpfPresentation.LocalConverters" 
+             xmlns:imControls="clr-namespace:Imsat.Controls.Wpf.ImControls;assembly=Imsat.Controls.Wpf.General"
+             xmlns:zapBehaviors="clr-namespace:Imsat.Wpf.Behaviors.ZapBehaviors;assembly=Imsat.Wpf.Behaviors.ZoomAndPan"
+             xmlns:behaviors="clr-namespace:Imsat.Wpf.Behaviors;assembly=Imsat.Wpf.Behaviors.General"
+             xmlns:converters="clr-namespace:Imsat.Wpf.Converters;assembly=Imsat.Wpf.Converters"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             x:Name="Me"
+             >    
+    <Grid DataContext="{Binding ElementName=Me,Path=Model,Mode=OneWay}">
+        <Grid.Resources>
+            <Style TargetType="{x:Type Button}" x:Key="ChromelessMenuButton"  BasedOn="{StaticResource MahApps.Styles.Button.Chromeless}">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="ContextMenu">
+                    <Setter.Value>
+                        <ContextMenu>
+                            <MenuItem Header="Добавить операцию" Command="{Binding CmdNewOperation}" >
+                                <MenuItem.Icon>
+                                    <iconPacks:PackIconMaterial Kind="Train"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Добавить группу" Command="{Binding CmdNewGroup}" >
+                                <MenuItem.Icon>
+                                    <iconPacks:PackIconMaterial Kind="Group"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Добавить ссылку" Command="{Binding CmdNewBlockRef}" >
+                                <MenuItem.Icon>
+                                    <iconPacks:PackIconMaterial Kind="Link"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Setter.Value>
+                </Setter>               
+            </Style>
+            <DataTemplate DataType="{x:Type orderrules:AbstractRuleViewModel}" x:Key="HeaderActive">
+                <Grid>
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Style.Triggers>
+                                <DataTrigger Value="False" >
+                                    <DataTrigger.Binding>
+                                        <MultiBinding Converter="{x:Static converters:BooleanAndMultiValueConverter.Instance}">                                            
+                                            <Binding ElementName="Me" Path="CanEdit"/>
+                                        </MultiBinding>
+                                    </DataTrigger.Binding>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                <ToggleButton DockPanel.Dock="Right" Style="{DynamicResource MahApps.Styles.Button.Chromeless}" Padding="2" IsChecked="{Binding IsActive}">
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center">
+                        <iconPacks:PackIconMaterial.Style>
+                            <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                <Setter Property="Kind" Value="Lightbulb"/>
+                                <Setter Property="ToolTip" Value="Активно"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                        <Setter Property="Kind" Value="LightbulbOffOutline"/>
+                                        <Setter Property="ToolTip" Value="Деактивировано"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Badged.Foreground.Disabled}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </iconPacks:PackIconMaterial.Style>
+                    </iconPacks:PackIconMaterial>
+                </ToggleButton>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:AbstractOptionalRule}" x:Key="HeaderOptionalIco">
+                <iconPacks:PackIconMaterial VerticalAlignment="Center">
+                    <iconPacks:PackIconMaterial.Style>
+                        <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                            <Setter Property="Kind" Value="MapMarkerQuestionOutline"/>
+                            <Setter Property="ToolTip" Value="Обязательно"/>
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Optional}" Value="True">
+                                    <Setter Property="Kind" Value="MapMarkerQuestion"/>
+                                    <Setter Property="ToolTip" Value="Опционально"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ValidationSummary1}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </iconPacks:PackIconMaterial.Style>
+                </iconPacks:PackIconMaterial>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:AbstractOptionalRule}" x:Key="HeaderOptional">
+                <Grid DockPanel.Dock="Right">
+                    <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                        <ToggleButton DockPanel.Dock="Right"  Style="{DynamicResource MahApps.Styles.Button.Chromeless}" Padding="2" IsChecked="{Binding Optional}">
+                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HeaderOptionalIco}"/>
+                        </ToggleButton>
+                    </Grid>
+                    <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfTrue}}">
+                        <Grid Visibility="{Binding Optional,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HeaderOptionalIco}"/>
+                        </Grid>             
+                    </Grid>
+                </Grid>                
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:AbstractRuleViewModel}" x:Key="HeaderDelete">                
+                <Button DockPanel.Dock="Left" Command="{Binding Path=DataContext.CmdDeleteChild,RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource MahApps.Styles.Button.Chromeless}">
+                            <Style.Triggers>
+                                <Trigger Property="Command" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                                <DataTrigger Value="False" >
+                                    <DataTrigger.Binding>
+                                        <MultiBinding Converter="{x:Static converters:BooleanAndMultiValueConverter.Instance}">
+                                            <Binding ElementName="Me" Path="CanDelete"/>
+                                            <Binding ElementName="Me" Path="CanEdit"/>
+                                        </MultiBinding>
+                                    </DataTrigger.Binding>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <iconPacks:PackIconMaterial VerticalAlignment="Center">
+                        <iconPacks:PackIconMaterial.Style>
+                            <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                <Setter Property="Kind" Value="Delete"/>
+                                <Setter Property="ToolTip" Value="Удалить"/>
+                            </Style>
+                        </iconPacks:PackIconMaterial.Style>
+                    </iconPacks:PackIconMaterial>
+                </Button>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type orderrules:AbstractOptionalRule}" x:Key="Header">
+                <StackPanel Orientation="Horizontal">
+                    <ContentPresenter ContentTemplate="{StaticResource HeaderActive}" Content="{Binding}"/>
+                    <ContentPresenter ContentTemplate="{StaticResource HeaderOptional}" Content="{Binding}"/>
+                    <ContentPresenter ContentTemplate="{StaticResource HeaderDelete}" Content="{Binding}"/>
+                </StackPanel>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:AbstractRuleViewModel}" x:Key="HeaderForNonOptional">
+                <StackPanel Orientation="Horizontal">
+                    <ContentPresenter ContentTemplate="{StaticResource HeaderActive}" Content="{Binding}"/>
+                    <ContentPresenter ContentTemplate="{StaticResource HeaderDelete}" Content="{Binding}"/>
+                </StackPanel>
+            </DataTemplate>
+            <localconverters:PassThroughConverter x:Key="c"/>
+            <Style TargetType="{x:Type Rectangle}" x:Key="Marker">
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+                <Setter Property="Width" Value="2"/>
+                <Setter Property="Margin" Value="0,5,0,5"/>
+                <Setter Property="RadiusX" Value="20"/>
+                <Setter Property="RadiusY" Value="20"/>
+                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Badged.Foreground.Disabled}"/>
+                    </DataTrigger>
+
+                </Style.Triggers>
+            </Style>
+            <x:Array xmlns:sys="clr-namespace:System;assembly=mscorlib" Type="sys:Type" x:Key="typesdrop">
+                <x:Type Type="{x:Type orderrules:OperationTypeViewModel}"/>
+                <x:Type Type="{x:Type orderrules:BlockDefinitionViewModel}"/>
+                <x:Type Type="{x:Type orderrules:GroupTypeViewModel}"/>
+
+            </x:Array>
+            <DataTemplate DataType="{x:Type  orderrules:SeparatorViewModel}" x:Key="VerticalSeparator">
+                <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                    <i:Interaction.Behaviors>
+                        <localbehaviors:DropDataBehavior Command="{Binding CmdDrop}" DataTypes="{StaticResource typesdrop}"/>
+                    </i:Interaction.Behaviors>
+                    <Grid>
+                        <!---Для промежуточных разделителей-->
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=Me,Path=IsShowSeparators}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Button Margin="-5,2,0,2" Style="{DynamicResource ChromelessMenuButton}" HorizontalContentAlignment="Stretch">
+                            <i:Interaction.Behaviors>
+                                <localbehaviors:ContextMenuLeftClickBehavior/>
+                            </i:Interaction.Behaviors>
+                            <DockPanel LastChildFill="True" HorizontalAlignment="Stretch">
+                                <iconPacks:PackIconMaterial VerticalAlignment="Center" DockPanel.Dock="Left" ToolTip="Последовательно" Width="10" Height="10" >
+                                    <iconPacks:PackIconMaterial.Style>
+                                        <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                            <Setter Property="Kind" Value="PlusBox" />
+                                        </Style>
+                                    </iconPacks:PackIconMaterial.Style>
+                                </iconPacks:PackIconMaterial>
+                                <Separator Margin="5,0,0,0"/>
+                            </DockPanel>
+                        </Button>
+                    </Grid>
+                    <Grid>
+                        <!---Для последнего разделителя -->
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Button Margin="0,2,0,0" Style="{DynamicResource ChromelessMenuButton}" HorizontalAlignment="Left">
+                            <i:Interaction.Behaviors>
+                                <localbehaviors:ContextMenuLeftClickBehavior/>
+                            </i:Interaction.Behaviors>
+                            <DockPanel LastChildFill="True" HorizontalAlignment="Left">
+                                <iconPacks:PackIconMaterial VerticalAlignment="Center" DockPanel.Dock="Left" ToolTip="Последовательно" Width="20" Height="20" >
+                                    <iconPacks:PackIconMaterial.Style>
+                                        <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                            <Setter Property="Kind" Value="PlusBoxOutline" />
+                                        </Style>
+                                    </iconPacks:PackIconMaterial.Style>
+                                </iconPacks:PackIconMaterial>
+                            </DockPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type  orderrules:SeparatorViewModel}" x:Key="HorizontalSeparator">
+                <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                    <i:Interaction.Behaviors>
+                        <localbehaviors:DropDataBehavior Command="{Binding CmdDrop}" DataTypes="{StaticResource typesdrop}"/>
+                    </i:Interaction.Behaviors>
+                    <Grid VerticalAlignment="Top" Margin="0,-6,0,0">
+                        <!---Для промежуточных разделителей-->
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=Me,Path=IsShowSeparators}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Button Margin="2" Style="{DynamicResource ChromelessMenuButton}" HorizontalContentAlignment="Stretch">
+                            <i:Interaction.Behaviors>
+                                <localbehaviors:ContextMenuLeftClickBehavior/>
+                            </i:Interaction.Behaviors>
+                            <DockPanel LastChildFill="True" HorizontalAlignment="Stretch">
+                                <iconPacks:PackIconMaterial VerticalAlignment="Center" DockPanel.Dock="Left" ToolTip="Последовательно" Width="10" Height="10" >
+                                    <iconPacks:PackIconMaterial.Style>
+                                        <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                            <Setter Property="Kind" Value="PlusBox" />
+                                        </Style>
+                                    </iconPacks:PackIconMaterial.Style>
+                                </iconPacks:PackIconMaterial>
+                            </DockPanel>
+                        </Button>
+                    </Grid>
+                    <Grid>
+                        <!---Для последнего разделителя -->
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid>
+                            <Grid.Style>
+                                <Style TargetType="{x:Type Grid}">
+                                    <Setter Property="Margin" Value="5,0,0,0"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsFirst}" Value="True">
+                                            <Setter Property="Margin" Value="0"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <Button Style="{DynamicResource ChromelessMenuButton}" HorizontalAlignment="Left">
+                                <i:Interaction.Behaviors>
+                                    <localbehaviors:ContextMenuLeftClickBehavior/>
+                                </i:Interaction.Behaviors>
+                                <DockPanel LastChildFill="True" HorizontalAlignment="Left">
+                                    <iconPacks:PackIconMaterial VerticalAlignment="Center" DockPanel.Dock="Left" ToolTip="Последовательно" Width="20" Height="20" >
+                                        <iconPacks:PackIconMaterial.Style>
+                                            <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                                <Setter Property="Kind" Value="PlusBoxOutline" />
+                                            </Style>
+                                        </iconPacks:PackIconMaterial.Style>
+                                    </iconPacks:PackIconMaterial>
+                                </DockPanel>
+                            </Button>
+                        </Grid>
+
+
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:OperationRuleViewModel}">
+                <Border VerticalAlignment="Top" Margin="1" BorderBrush="{DynamicResource MahApps.Brushes.Accent4}" BorderThickness="2" CornerRadius="5" Padding="5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <iconPacks:PackIconMaterial Grid.Column="0" Margin="2" Kind="Train" VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                        <ContentPresenter Grid.Column="1"  Content="{Binding}" ContentTemplate="{StaticResource Header}"/>
+                        <Grid Grid.Column="2" IsEnabled="{Binding IsActive}" >
+                            <Grid Margin="5,0,0,0">
+                                <Grid MinWidth="300" Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                                    <ComboBox  ItemsSource="{Binding OperationTypes}" SelectedItem="{Binding Type}" DisplayMemberPath="Name"/>
+                                </Grid>
+                                <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfTrue}}">
+                                    <TextBlock Text="{Binding Type.Name}"/>
+                                </Grid>
+                            </Grid>
+                            
+                        </Grid>
+                    </Grid>
+
+                </Border>
+
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:BlockRefViewModel}">
+                <Border VerticalAlignment="Top" Margin="1" BorderBrush="{DynamicResource MahApps.Brushes.Accent4}" BorderThickness="2" CornerRadius="5" Padding="5">
+                    
+                    <Grid Grid.Column="2" IsEnabled="{Binding IsActive}">
+                        <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <iconPacks:PackIconMaterial Margin="2" Kind="Link" VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                                <ContentPresenter Grid.Column="1" DockPanel.Dock="Left" Content="{Binding}" ContentTemplate="{StaticResource HeaderForNonOptional}"/>
+
+
+
+                                <Grid Grid.Column="2" MinWidth="300">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label Content="Ссылка"/>
+                                        <ComboBox Grid.Column="1" Margin="5,0,0,0"
+IsEditable="True"
+StaysOpenOnEdit="True"
+IsTextSearchEnabled="True"
+IsTextSearchCaseSensitive="False"
+ItemsSource="{Binding ElementName=Me,Path=BlockDefinitions}"
+TextSearch.TextPath="Name"
+DisplayMemberPath="Name"
+Text="{Binding Name}"    MinWidth="150"  />
+
+
+                                    </Grid>
+                                </Grid>
+                                <Button Grid.Column="3" Command="{Binding CmdInline}" Style="{DynamicResource ChromelessMenuButton}" HorizontalAlignment="Right" ToolTip="Встроить (раскрыть содержимое)">
+                                    <Button.CommandParameter>
+                                        <MultiBinding Converter="{StaticResource c}">
+                                            <MultiBinding.Bindings>
+                                                <Binding Path="DataContext" ElementName="Me"/>
+                                                <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor,AncestorType=ItemsControl}"/>
+                                            </MultiBinding.Bindings>
+                                        </MultiBinding>
+                                    </Button.CommandParameter>
+                                    <iconPacks:PackIconMaterial VerticalAlignment="Center" Kind="OpenInApp"/>
+                                </Button>
+                            </Grid>
+
+                        </Grid>
+                        <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfTrue}}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Margin="2" Kind="Link" VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                                <TextBlock Margin="5,0,0,0" Text="{Binding Name}" VerticalAlignment="Center" />
+                            </StackPanel>                            
+                        </Grid>
+                    </Grid>
+                </Border>
+
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type orderrules:GroupViewModel}" x:Key="HorizonalBlockContent">
+                <ItemsControl Grid.Column="1" Margin="10,0,0,0" ItemsSource="{Binding Rules}" MinHeight="40" >
+                    <ItemsControl.Resources>
+                        <DataTemplate DataType="{x:Type  orderrules:SeparatorViewModel}">
+                            <ContentPresenter Content="{Binding}"  ContentTemplate="{DynamicResource HorizontalSeparator}"/>
+                        </DataTemplate>
+                    </ItemsControl.Resources>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Margin="2" VerticalAlignment="Stretch" Content="{Binding}"  />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"  />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type orderrules:GroupViewModel}" x:Key="VerticalBlockContent">
+                <ItemsControl Grid.Column="1" Margin="10,0,0,0" ItemsSource="{Binding Rules}">
+                    <ItemsControl.Resources>
+                        <DataTemplate DataType="{x:Type  orderrules:SeparatorViewModel}">
+                            <ContentPresenter Content="{Binding}" ContentTemplate="{DynamicResource VerticalSeparator}"/>
+                        </DataTemplate>
+                    </ItemsControl.Resources>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Content="{Binding}"  />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type orderrules:GroupType}">
+                <iconPacks:PackIconMaterial>
+                    <iconPacks:PackIconMaterial.Style>
+                        <Style TargetType="{x:Type iconPacks:PackIconMaterial}">
+                            <Setter Property="Kind" Value="BeakerQuestion"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding}" Value="{x:Static orderrules:GroupType.Serial}">
+                                    <Setter Property="Kind" Value="DotsHorizontal"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding}" Value="{x:Static orderrules:GroupType.SerialAnyOrder}">
+                                    <Setter Property="Kind" Value="Menu"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding}" Value="{x:Static orderrules:GroupType.Or}">
+                                    <Setter Property="Kind" Value="SourceBranch"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </iconPacks:PackIconMaterial.Style>
+                </iconPacks:PackIconMaterial>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type orderrules:GroupViewModel}">
+                <Expander BorderThickness="0" Margin="0,0,0,2" Padding="0" IsExpanded="True" >
+                    <Expander.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Content="{Binding Type.Value}" VerticalAlignment="Center" ToolTip="{Binding Type.Name}"/>
+                                <ContentPresenter DockPanel.Dock="Left" Content="{Binding}" ContentTemplate="{StaticResource Header}"/>
+                            </StackPanel>
+                            <Grid Grid.Column="2" Margin="2,0,0,0">
+                                <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfFalse}}">
+                                    <ComboBox Grid.Column="2" ItemsSource="{Binding AvaliableTypes}" SelectedItem="{Binding Type}" DisplayMemberPath="Name" MinWidth="200"/>
+                                </Grid>
+                                <Grid Visibility="{Binding ElementName=Me, Path=CanEdit,Converter={x:Static converters:B2V.CollapsedIfTrue}}">
+                                    <TextBlock Text="{Binding Type.Name}" Margin="0,0,2,0"/>
+                                </Grid>
+                            </Grid>
+                            
+                        </Grid>
+                    </Expander.Header>
+                    <Grid IsEnabled="{Binding IsActive}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle x:Name="marker" Style="{DynamicResource Marker}"/>
+                        <Grid Grid.Column="1" Margin="0,5,0,0">
+                            <Grid>
+                                <Grid.Style>
+                                    <Style TargetType="{x:Type Grid}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Type.Value}" Value="{x:Static orderrules:GroupType.Serial}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource VerticalBlockContent}"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.Style>
+                                    <Style TargetType="{x:Type Grid}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Type.Value}" Value="{x:Static orderrules:GroupType.SerialAnyOrder}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource VerticalBlockContent}"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.Style>
+                                    <Style TargetType="{x:Type Grid}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Type.Value}" Value="{x:Static orderrules:GroupType.Or}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HorizonalBlockContent}"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Expander>
+            </DataTemplate>
+
+            
+
+
+
+
+        </Grid.Resources>
+        <ContentControl Content="{Binding}"/>
+    </Grid>
+</UserControl>

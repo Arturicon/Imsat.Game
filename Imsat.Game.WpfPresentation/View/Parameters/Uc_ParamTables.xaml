@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="Imsat.Game.WpfPresentation.View.Uc_ParamTables"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+             xmlns:vm="clr-namespace:Imsat.Game.WpfPresentation.ViewModel.Reports"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+
+    <Grid Style="{StaticResource textSize}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0 10 0 0">
+            <GroupBox Header="Станции" Visibility="{Binding IsMoreThenOne, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ListBox DockPanel.Dock="Left" x:Name="list" Width="auto" ItemsSource="{Binding ParamResultVms}" SelectedItem="{Binding Selected}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Station}" Margin="0 0 5 0"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+            <local:Uc_ParamTable Margin="10 0 0 0" DockPanel.Dock="Top" DataContext="{Binding ElementName=list, Path=SelectedItem}"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

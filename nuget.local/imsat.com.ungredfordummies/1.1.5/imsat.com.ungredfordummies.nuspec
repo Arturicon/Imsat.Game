@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Com.UngredForDummies</id>
+    <version>1.1.5</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Com</projectUrl>
+    <description>Helper lib for Ungred COM</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="Imsat.Com" version="1.0.6" exclude="Build,Analyzers" />
+        <dependency id="Imsat.PowerPack.Collections" version="1.2.1" exclude="Build,Analyzers" />
+        <dependency id="Interop.Ungred" version="1.0.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Com" version="1.0.6" exclude="Build,Analyzers" />
+        <dependency id="Imsat.PowerPack.Collections" version="1.2.1" exclude="Build,Analyzers" />
+        <dependency id="Interop.Ungred" version="1.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Com" version="1.0.6" exclude="Build,Analyzers" />
+        <dependency id="Imsat.PowerPack.Collections" version="1.2.1" exclude="Build,Analyzers" />
+        <dependency id="Interop.Ungred" version="1.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="Microsoft.CSharp" targetFramework=".NETFramework4.0" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

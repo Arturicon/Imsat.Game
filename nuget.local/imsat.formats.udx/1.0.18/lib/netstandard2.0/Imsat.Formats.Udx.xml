@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Imsat.Formats.Udx</name>
+    </assembly>
+    <members>
+        <member name="F:Imsat.Formats.Udx.Enums.LineType.ConnectedLine">
+            <summary>
+            Соеденительная линия на схемах
+            </summary>
+        </member>
+        <member name="F:Imsat.Formats.Udx.Enums.LineType.GroundLine">
+            <summary>
+            Линия заземления
+            </summary>
+        </member>
+        <member name="F:Imsat.Formats.Udx.Enums.LineType.RadioLine">
+            <summary>
+            Линия радиосвязи
+            </summary>
+        </member>
+        <member name="F:Imsat.Formats.Udx.Enums.LineType.ElectroLine">
+            <summary>
+            Электричиская линия
+            </summary>
+        </member>
+        <member name="P:Imsat.Formats.Udx.ProxiesApi.EntityProxy.BslDBElementProxy.Blocks">
+            <summary>
+            Кол-во четверок
+            </summary>
+        </member>
+        <member name="P:Imsat.Formats.Udx.ProxiesApi.EntityProxy.L2SvtCableProxy.LineType">
+            <summary>
+            0 = "ВЛС";
+            1 = "КЛС";
+            2 = "ВОЛС";
+            3 = "Соединительная линия на схемах";
+            4 = "Линия заземления";
+            5 = "Линия радиосвязи";
+            6 = "Электрическая линия";
+            </summary>
+        </member>
+        <member name="P:Imsat.Formats.Udx.ProxiesApi.EntityProxy.PageProxy.NumFormat">
+            <summary>
+            Количество листов идущих друг за другом (в горизонтальном положении)
+            </summary>
+        </member>
+    </members>
+</doc>

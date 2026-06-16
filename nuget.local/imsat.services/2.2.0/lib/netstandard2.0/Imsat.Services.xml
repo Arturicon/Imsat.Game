@@ -1,0 +1,496 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Imsat.Services</name>
+    </assembly>
+    <members>
+        <member name="M:Imsat.Services.CustomCards.CustomProperty.CreateCollectionProperty``1(System.String,``0,System.Action{``0},System.Collections.Generic.ICollection{``0},System.Func{``0,System.String},Imsat.Services.CustomCards.ConditionType,System.String)">
+            <summary>
+            Создает комбобокс с null элементом (если T не может быть null, то заглушка не создается!)
+            </summary>
+            <param name="headerSetter">Как отображать элементы</param>
+            <param name="conditionType">Можно запретить выбрать null елемент</param>
+            <param name="nullElementHeader">Заголовок null елемента</param>
+            <returns></returns>
+        </member>
+        <member name="M:Imsat.Services.CustomCards.CustomProperty.CreateCollectionProperty``1(System.String,``0,System.Action{``0},System.Collections.Generic.ICollection{``0},System.Func{``0,System.String})">
+            <summary>
+            Создает комбобокс без возможности выбора null элемента 
+            </summary>
+            <param name="headerSetter">Как отображать элементы</param>
+            <returns></returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.BrowseFolderRequest.InitialDirectory">
+            <summary>
+            Возвращает или задает начальную папку, отображенную диалоговым окном файла.
+            </summary>
+            
+            <returns>
+            Начальная папка, отображенная диалоговым окном файла.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.BrowseFolderRequest.Title">
+            <summary>
+            Возвращает или задает заголовок диалогового окна файла.
+            </summary>
+            
+            <returns>
+            Заголовок диалогового окна файла.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.CheckFileExists">
+            <summary>
+            Возвращает или задает значение, указывающее, отображается ли в диалоговом окне предупреждение, если пользователь указывает несуществующее имя файла.
+            </summary>
+            
+            <returns>
+            true, если диалоговое окно отображает предупреждение, когда пользователь указывает несуществующее имя файла; в противном случае — false.Значением по умолчанию является false.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.CheckPathExists">
+            <summary>
+            Возвращает или задает значение, указывающее, отображает ли диалоговое окно предупреждение, если пользователь указывает несуществующий путь.
+            </summary>
+            
+            <returns>
+            true, если диалоговое окно отображает предупреждение, когда пользователь указывает несуществующий путь; в противном случае — false.Значением по умолчанию является true.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.AddExtension">
+            <summary>
+            Возвращает или задает значение, определяющее, добавляет ли автоматически диалоговое окно расширение к имени файла, если пользователь опускает данное расширение.
+            </summary>
+            
+            <returns>
+            true, если диалоговое окно добавляет автоматически расширение к имени файла, когда пользователь опускает данное расширение; в противном случае — false.Значением по умолчанию является true.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.DefaultExt">
+            <summary>
+            Возвращает или задает расширение имени файла по умолчанию.
+            </summary>
+            
+            <returns>
+            Расширение имени файла по умолчанию.Возвращенная строка не содержит точка.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.DereferenceLinks">
+            <summary>
+            Возвращает или задает значение, указывающее, возвращает ли диалоговое окно расположение файла, на который ссылается контекст, или оно возвращает расположение контекста (.lnk).
+            </summary>
+            
+            <returns>
+            true, если диалоговое окно возвращает расположение файла, на который ссылается контекст; в противном случае — false.Значением по умолчанию является true.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.Filter">
+            <summary>
+            Возвращает или задает строку фильтра, определяющую, какие типы файлов отображаются в диалоговом окне открытия или сохранения файла/>.
+            </summary>
+            
+            <returns>
+            Значение типа <see cref="T:System.String"/>, определяющее фильтр.Значением по умолчанию является <see cref="F:System.String.Empty"/>, означающее, что фильтр не применяется и отображаются все типы файлов.
+            </returns>
+            <exception cref="T:System.ArgumentException">Недопустимая строка фильтра.</exception>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.FilterIndex">
+            <summary>
+            Возвращает или задает индекс фильтра, выбранного в настоящий момент в диалоговом окне файла.
+            </summary>
+            
+            <returns>
+            Значение, содержащее индекс фильтра, выбранного в настоящий момент в диалоговом окне файла.Значением по умолчанию является 1.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.InitialDirectory">
+            <summary>
+            Возвращает или задает начальную папку, отображенную диалоговым окном файла.
+            </summary>
+            
+            <returns>
+            Начальная папка, отображенная диалоговым окном файла.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.RestoreDirectory">
+            <summary>
+            Возвращает или задает значение, показывающее, восстанавливает ли диалоговое окно текущую папку перед закрытием.
+            </summary>
+            
+            <returns>
+            true, если диалоговое окно восстанавливает исходное значение текущей папки, когда пользователь изменяет папку при поиске файлов; в противном случае — false.Значением по умолчанию является false.
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.SupportMultiDottedExtensions">
+            <summary>
+            Возвращает или задает условие, поддерживает ли диалоговое окно отображение и сохранение файлов, которые содержат несколько расширений имени файла.
+            </summary>
+            
+            <returns>
+            Значение true, если диалоговое окно поддерживает несколько расширений имени файла, в противном случае — false.Значением по умолчанию является false.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogRequest.Title">
+            <summary>
+            Возвращает или задает заголовок диалогового окна файла.
+            </summary>
+            
+            <returns>
+            Заголовок диалогового окна файла.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogResponse.FileName">
+            <summary>
+            Возвращает или задает строку, содержащую имя файла, выбранное в диалоговом окне файла.
+            </summary>
+            
+            <returns>
+            Имя файла, выбранное в диалоговом окне файла.Значением по умолчанию является пустая строка ("").
+            </returns>
+            <filterpriority>1</filterpriority><PermissionSet><IPermission class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Unrestricted="true"/></PermissionSet>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogResponse.FileNames">
+            <summary>
+            Получает массив, содержащий имена всех выбранных файлов.
+            </summary>
+            
+            <returns>
+            Массив значений типа <see cref="T:System.String"/>, содержащий имена всех выбранных файлов.По умолчанию это массив с единственным элементом, имеющим значение <see cref="F:System.String.Empty"/>.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogResponse.SafeFileName">
+            <summary>
+            Получает строку, содержащую только имя выбранного файла.
+            </summary>
+            
+            <returns>
+            Значение типа <see cref="T:System.String"/>, содержащее имя выбранного файла.Значением по умолчанию является <see cref="F:System.String.Empty"/>; оно же указывает, что не выбрано ни одного файла либо выбран каталог.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.FileDialogResponse.SafeFileNames">
+            <summary>
+            Возвращает массив, содержащий безопасные имена всех выбранных файлов.
+            </summary>
+            
+            <returns>
+            Массив значений типа <see cref="T:System.String"/>, содержащий безопасные имена всех выбранных файлов.По умолчанию это массив с единственным элементом, имеющим значение <see cref="F:System.String.Empty"/>.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.OpenFileDialogRequest.Multiselect">
+            <summary>
+            Получает или задает параметр, показывающий, позволяет ли диалоговое окно  пользователям выбирать несколько файлов.
+            </summary>
+            
+            <returns>
+            Значение true, если множественный выбор разрешен; в противном случае — значение false.Значение по умолчанию — false.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.OpenFileDialogRequest.ReadOnlyChecked">
+            <summary>
+            Получает или задает значение, указывающее, установлен ли окном  флажок "только чтение".
+            </summary>
+            
+            <returns>
+            Значение true, если флажок установлен; в противном случае — значение false.Значение по умолчанию — false.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.OpenFileDialogRequest.ShowReadOnly">
+            <summary>
+            Получает или задает значение, указывающее, имеется ли в диалоговом окне флажок "только чтение".
+            </summary>
+            
+            <returns>
+            Значение true, если флажок отображается; в противном случае — значение false.Значение по умолчанию — false.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.SaveFileDialogRequest.CreatePrompt">
+            <summary>
+            Получает или задает значение, показывающее, будет ли диалоговое окно  запрашивать у пользователя разрешение на создание файла, если указанный пользователем файл не существует.
+            </summary>
+            
+            <returns>
+            Значение true, если диалоговое окно должно выводить приглашение перед сохранением файла под именем, которое еще не существует, в противном случае возвращается значение false.The default is false.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.SaveFileDialogRequest.OverwritePrompt">
+            <summary>
+            Получает или задает значение, показывающее, будет ли диалоговое окно выводить предупреждение, если файл с указанным именем уже существует.
+            </summary>
+            
+            <returns>
+            Значение true, если диалоговое окно должно выводить приглашение перед сохранением файла под именем, которое существовало до открытия окна, в противном случае возвращается значение false.По умолчанию установлено значение true.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.Dialog.SaveFileDialogRequest.DefaultFileName">
+            <summary>
+            Название файла по умолчанию
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.Dialog.SaveFileDialogResponse.OpenFile(System.IO.FileShare)">
+            <summary>
+            Создает файловый поток на чтение и запись для имени файла, выбранного пользователем с помощью диалогового окна <see cref="T:Microsoft.Win32.SaveFileDialog"/>.
+            </summary>
+            
+            <returns>
+            Новый поток <see cref="T:System.IO.Stream"/>, содержащий выбранный файл.
+            </returns>
+            <exception cref="T:System.InvalidOperationException">В диалоговом окне не был выбран ни один файл.</exception>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowError(System.String,System.String,System.String,System.Action)">
+            <summary>
+            Displays information about an error.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowError(System.Exception,System.String,System.String,System.Action)">
+            <summary>
+            Displays information about an error.
+            
+            </summary>
+            <param name="error">The exception of which the message must be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowMessage(System.String,System.String)">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button with the text "OK".
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowMessage(System.String,System.String,System.String,System.Action)">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowMessage(System.String,System.String,System.String,System.String,System.Action{System.Nullable{System.Boolean}})">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonConfirmText">The text shown in the "confirm" button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="buttonCancelText">The text shown in the "cancel" button
+                        in the dialog box. If left null, the text "Cancel" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user. The callback method will get a boolean
+                        parameter indicating if the "confirm" button (true) or the "cancel" button
+                        (false) was pressed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited. The task will return
+                        true or false depending on the dialog result.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.IMessageService.ShowMessageBox(System.String,System.String)">
+            <summary>
+            Displays information to the user in a simple dialog box. The dialog box will have only
+                        one button with the text "OK". This method should be used for debugging purposes.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="P:Imsat.Services.INavigationService.CurrentPageKey">
+            <summary>
+            An interface defining how navigation between pages should
+            be performed in various frameworks such as Windows,
+            Windows Phone, Android, iOS etc.
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationService.GoBack">
+            <summary>
+            If possible, instructs the navigation service
+            to discard the current page and display the previous page
+            on the navigation stack.
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationService.NavigateTo(System.String)">
+            <summary>
+            Instructs the navigation service to display a new page
+            corresponding to the given key. Depending on the platforms,
+            the navigation service might have to be configured with a
+            key/page list.
+            </summary>
+            <param name="pageKey">The key corresponding to the page
+            that should be displayed.</param>
+        </member>
+        <member name="M:Imsat.Services.INavigationService.NavigateTo(System.String,System.Object)">
+            <summary>
+            Instructs the navigation service to display a new page
+            corresponding to the given key, and passes a parameter
+            to the new page.
+            Depending on the platforms, the navigation service might
+            have to be Configure with a key/page list.
+            </summary>
+            <param name="pageKey">The key corresponding to the page
+            that should be displayed.</param>
+            <param name="parameter">The parameter that should be passed
+            to the new page.</param>
+        </member>
+        <member name="M:Imsat.Services.INavigationService.Refresh">
+            <summary>
+            Instructs the navigation service to Refresh current page
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationService.RemoveBackEntry">
+            <summary>
+            Remove last entry from journal
+            </summary>
+        </member>
+        <member name="P:Imsat.Services.INavigationServiceOld.CurrentPageKey">
+            <summary>
+            An interface defining how navigation between pages should
+            be performed in various frameworks such as Windows,
+            Windows Phone, Android, iOS etc.
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationServiceOld.GoBack">
+            <summary>
+            If possible, instructs the navigation service
+            to discard the current page and display the previous page
+            on the navigation stack.
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationServiceOld.NavigateTo(System.String)">
+            <summary>
+            Instructs the navigation service to display a new page
+            corresponding to the given key. Depending on the platforms,
+            the navigation service might have to be configured with a
+            key/page list.
+            </summary>
+            <param name="pageKey">The key corresponding to the page
+            that should be displayed.</param>
+        </member>
+        <member name="M:Imsat.Services.INavigationServiceOld.NavigateTo(System.String,System.Object)">
+            <summary>
+            Instructs the navigation service to display a new page
+            corresponding to the given key, and passes a parameter
+            to the new page.
+            Depending on the platforms, the navigation service might
+            have to be Configure with a key/page list.
+            </summary>
+            <param name="pageKey">The key corresponding to the page
+            that should be displayed.</param>
+            <param name="parameter">The parameter that should be passed
+            to the new page.</param>
+        </member>
+        <member name="M:Imsat.Services.INavigationServiceOld.Refresh">
+            <summary>
+            Instructs the navigation service to Refresh current page
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.INavigationServiceOld.RemoveBackEntry">
+            <summary>
+            Remove last entry from journal
+            </summary>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowError(System.String,System.String,System.String,System.Action)">
+            <summary>
+            Displays information about an error.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowError(System.Exception,System.String,System.String,System.Action)">
+            <summary>
+            Displays information about an error.
+            
+            </summary>
+            <param name="error">The exception of which the message must be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowMessage(System.String,System.String)">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button with the text "OK".
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowMessage(System.String,System.String,System.String,System.Action)">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonText">The text shown in the only button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowMessage(System.String,System.String,System.String,System.String,System.Action{System.Nullable{System.Boolean}})">
+            <summary>
+            Displays information to the user. The dialog box will have only
+                        one button.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param><param name="buttonConfirmText">The text shown in the "confirm" button
+                        in the dialog box. If left null, the text "OK" will be used.</param><param name="buttonCancelText">The text shown in the "cancel" button
+                        in the dialog box. If left null, the text "Cancel" will be used.</param><param name="afterHideCallback">A callback that should be executed after
+                        the dialog box is closed by the user. The callback method will get a boolean
+                        parameter indicating if the "confirm" button (true) or the "cancel" button
+                        (false) was pressed by the user.</param>
+            <returns>
+            A Task allowing this async method to be awaited. The task will return
+                        true or false depending on the dialog result.
+            </returns>
+        </member>
+        <member name="M:Imsat.Services.MessageService.ShowMessageBox(System.String,System.String)">
+            <summary>
+            Displays information to the user in a simple dialog box. The dialog box will have only
+                        one button with the text "OK". This method should be used for debugging purposes.
+            
+            </summary>
+            <param name="message">The message to be shown to the user.</param><param name="title">The title of the dialog box. This may be null.</param>
+            <returns>
+            A Task allowing this async method to be awaited.
+            </returns>
+        </member>
+    </members>
+</doc>

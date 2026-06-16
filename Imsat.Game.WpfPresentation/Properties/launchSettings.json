@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "Imsat.Game.WpfPresentation": {
+      "commandName": "Project",
+      "commandLineArgs": "--callback ru.sintez-at.czt:///?fileId=bc55b98e-bd25-4363-a74f-cda5ed0d513f"
+    }
+  }
+}
+
+//--callback ru.sintez-at.czt:///?fileId=bc55b98e-bd25-4363-a74f-cda5ed0d513f
+//--gameId 12 --memberId 23
+//"--callback ru.sintez-at.czt://"
+//--path \"Samples\\phase3_1.udx\"
+//--pages 11685,11694,11698,11722
+// --mode Training, Championship
+// "--url ru.sintez-at.czt:?template=1&mode=training"
+//" --server \"http://109.188.133.3:4000\" --login gev --password \"123qweASD\" --debug true --pages 18940 --path \"Samples\\phase3_1.udx\""
+//"--server http://projects-srv:4000 --token 5486378e-c535-41c2-8680-de8ee58d6b19 --pages 18685"
+  //"--callback ru.sintez-at.czt://ungred?gameId=20040&userId=ca8cc6b6-f8e1-4b34-b0ab-ab72c0f14e28"

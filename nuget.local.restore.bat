@@ -1,0 +1,1 @@
+dotnet restore Imsat.Game.sln -s "%Source%IMSAT-Nuget-repository" --packages nuget.local

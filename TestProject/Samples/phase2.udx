@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Документ Версия="2.00.00" LastID="185" LastPageID="5" ВремяПоследнегоСохранения="2023.06.15 12:26:20" НомерСборки="21453" xmlns:bsl="http://www.imsat.spb.ru/libs/ashapes.IMSATAutoShapesLibrary" xmlns:e="http://www.imsat.spb.ru/editor/v1.0" xmlns:cp="http://www.imsat.spb.ru/editor/v1.0/custprop" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.imsat.spb.ru/editor/v1.0">
+<Свойства>
+<Свойство Имя="Генератор" Значение="UnGrEd 1.0"/>
+</Свойства>
+<Настройки>
+<ОбъектнаяПривязка Отслеживать="1" Связывать="1"/>
+<Шаг Вкл="0" ШагX="2" ШагY="2"/>
+<ШагПоляр ОтслежУгол="1" ШагУгла="30" ШагR="0"/>
+</Настройки>
+<ПользСвойства/>
+<defs>
+<user-styles>
+<style id="style2" name="Линия по умолчанию" value="str1"/>
+<style id="style3" name="Нет линий" value="str2"/>
+<style id="style5" name="Заливка по умолчанию" value="fil1"/>
+<style id="style6" name="Сплошная заливка" value="fil2"/>
+<style id="style7" name="Нет заливки" value="fil1"/>
+<style id="style9" name="Шрифт по умолчанию" value="fnt3"/>
+<name class="style2"/>
+<name class="style5"/>
+<name class="style9"/>
+</user-styles>
+<style type="text/css">
+<![CDATA[.fil1 {fill:none;}
+.fnt3 {font-family:'Arial';font-size:3.00;fill:fil2;}
+.fnt2 {font-family:'Arial';font-size:5.00;fill:fil3;}
+.fnt1 {font-family:'Arial';font-size:5.00;fill:fil2;}
+.fil3 {fill:#9966cc;}
+.fil2 {fill:by-context;}
+.str2 {stroke:none;}
+.str1 {stroke:by-context;stroke-width:0.250000;stroke-linejoin:miter;stroke-miterlimit:4.000000;}
+.fmt3 {align:start;valign:center}
+.fmt1 {align:middle;valign:center}
+.fmt2 {align:end;valign:center}]]>
+</style>
+</defs>
+<Слои Текущий="0">
+<Слой Идентификатор="0" Название="Слой 0" Видимый="1" Печатаемый="1" Редактируемый="1" ТолькоПросмотр="0" Цвет="#000000"/>
+</Слои>
+<views current="view1">
+<view activePage="3" bounds="0% 0% 84% 59%" id="view1">
+<page list="0" scale="0.1001" scrollPos="121.56 50.83"/>
+<page list="1" scrollPos="10.00 10.00"/>
+<page list="2" scale="0.2275" scrollPos="19.88 19.60"/>
+</view>
+</views>
+<Листы>
+<Лист Имя="Лист1" PageID="1" Формат="A4" АвтоРазмер="-1" Ширина="210" Высота="297">
+<НастройкиПечати БлокXY="1" ПоЛисту="1" СмещениеX="0" СмещениеY="0"/>
+<Связи/>
+</Лист>
+<Лист Имя="Лист2" PageID="3" Формат="A2" Число_форматов="5" АвтоРазмер="0" Ширина="2100" Высота="594">
+<НастройкиПечати БлокXY="1" ПоЛисту="1" СмещениеX="0" СмещениеY="0"/>
+<Связи/>
+</Лист>
+<Лист Имя="Лист3" PageID="4" Формат="A2" Число_форматов="5" АвтоРазмер="0" Ширина="2100" Высота="594">
+<НастройкиПечати БлокXY="1" ПоЛисту="1" СмещениеX="0" СмещениеY="0"/>
+<bsl:DBElement id="14" URI="http://imsat.spb.ru/db/sutGraph/mainGraph" Версия="1.1" Описание="Сетка" trackCount="6" startTime="5" endTime="24" hourCount="12" stage="2" x="72" y="73"/>
+<bsl:DBElement id="22" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="142" y="140.3036665205554"/>
+<bsl:DBElement id="25" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="167" y="140.510537051165">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="27" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="281.9999999999999" y="140.1761091391247">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="29" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="157" y="140.5105370352704"/>
+<bsl:DBElement id="30" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="366.9999999999999" y="140.223199272156"/>
+<bsl:DBElement id="31" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="376.9999999999999" y="140.293436156379"/>
+<bsl:DBElement id="33" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="392.0000000000002" y="140.2994216760002">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="34" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="391.9999999999999" y="292.2277421692274">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="35" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="441.9999999999999" y="292.3241080178156"/>
+<bsl:DBElement id="36" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="456.9999999999999" y="292.3943449020387"/>
+<bsl:DBElement id="37" URI="http://imsat.spb.ru/db/sutGraph/pogruzka" Версия="1.1" Описание="Погрузка" duration="180" x="466.9999999999999" y="292.4408154122622"/>
+<bsl:DBElement id="40" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="467" y="139.7967098045838"/>
+<bsl:DBElement id="41" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="476.9999999999999" y="139.8022249766678"/>
+<bsl:DBElement id="43" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="491.9999999999999" y="139.8022249766678">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="44" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="471.9999999999999" y="324.2048426975446">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="45" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="521.9999999999998" y="324.3012085461326"/>
+<bsl:DBElement id="46" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="536.9999999999999" y="324.371445430356"/>
+<bsl:DBElement id="47" URI="http://imsat.spb.ru/db/sutGraph/pogruzka" Версия="1.1" Описание="Погрузка" duration="180" x="546.9999999999998" y="324.4179159405792"/>
+<bsl:DBElement id="48" URI="http://imsat.spb.ru/db/sutGraph/priem_sdacha" Версия="1.1" Описание="Приемо-сдаточные операции" duration="16" x="916.9999999999998" y="292.4581260524174">
+<bsl:etext x="20" y="-5" class="fnt1 fmt1" e:Имя="Текст">П-С</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="49" URI="http://imsat.spb.ru/db/sutGraph/priem_sdacha" Версия="1.1" Описание="Приемо-сдаточные операции" duration="16" x="997" y="324.3975856937472">
+<bsl:etext x="20" y="-5" class="fnt1 fmt1" e:Имя="Текст">П-С</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="50" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="956.9999999999996" y="292.5980041712524"/>
+<bsl:DBElement id="51" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="966.9999999999996" y="292.7964416712526"/>
+<bsl:DBElement id="52" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="981.9999999999996" y="292.7964416712523">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="53" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1037" y="324.52272314926"/>
+<bsl:DBElement id="54" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1047" y="324.7211606492604"/>
+<bsl:DBElement id="55" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1107" y="323.7646658528236">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="56" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="966.9999999999996" y="203.5139632093383">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="57" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1017" y="203.4673581232047"/>
+<bsl:DBElement id="59" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1032" y="203.40186303612"/>
+<bsl:DBElement id="60" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1067" y="202.0894006923406">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="61" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1116.999999999999" y="202.051791728791"/>
+<bsl:DBElement id="63" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1132" y="202.0026704134771"/>
+<bsl:DBElement id="64" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="1142" y="202.0708822767148">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="66" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="1257" y="202.3656101685986">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="67" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="1342" y="202.3690928856639"/>
+<bsl:DBElement id="68" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="1352" y="202.6019563442444"/>
+<bsl:DBElement id="70" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1387" y="202.6007954385554"/>
+<bsl:DBElement id="74" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="187" y="171.7172466734984"/>
+<bsl:DBElement id="75" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="211.9999999999999" y="171.7882802360528">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда">2003</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="76" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="326.9999999999999" y="171.7643368224241">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="77" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="202" y="171.7882802201581"/>
+<bsl:DBElement id="78" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="411.9999999999999" y="171.8114269554554"/>
+<bsl:DBElement id="79" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="421.9999999999999" y="171.8816638396784"/>
+<bsl:DBElement id="80" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="437.0000000000003" y="171.8876493592997">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2003</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="84" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="421.9999999999999" y="430.4999999999999"/>
+<bsl:DBElement id="86" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="187" y="430.4999999999999"/>
+<bsl:DBElement id="87" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="211.9999999999998" y="415.4999999999999">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда"/>
+</bsl:DBElement>
+<bsl:DBElement id="88" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="1352" y="415.4999999999999"/>
+<bsl:DBElement id="90" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1117" y="430.4999999999999"/>
+<bsl:DBElement id="91" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="1142" y="415.4999999999999">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда"/>
+</bsl:DBElement>
+<bsl:DBElement id="92" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1102" y="232.086742416879">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="93" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1152" y="232.072884874288"/>
+<bsl:DBElement id="94" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1167" y="231.974642243661"/>
+<bsl:DBElement id="95" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1202" y="231.3982510046222">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="96" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1252" y="231.3115207257586"/>
+<bsl:DBElement id="97" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1267" y="231.5735010741"/>
+<bsl:DBElement id="98" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="1277" y="231.5580247705066">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="99" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="1392" y="231.67446048088">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="100" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="1477" y="232.0272382586586"/>
+<bsl:DBElement id="101" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="1487" y="231.7652579950886"/>
+<bsl:DBElement id="102" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1522" y="231.909645750837"/>
+<bsl:DBElement id="104" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1517" y="430.4999999999999"/>
+<bsl:DBElement id="105" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="1487" y="415.4999999999999"/>
+<bsl:DBElement id="106" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="1277" y="415.4999999999999">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда"/>
+</bsl:DBElement>
+<bsl:DBElement id="107" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1252" y="430.4999999999999"/>
+<bsl:DBElement id="109" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="436.9999999999999" y="349.7343643957005">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2003</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="110" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="491.9999999999989" y="349.5661469109549"/>
+<bsl:DBElement id="111" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="506.9999999999986" y="349.6363837951783"/>
+<bsl:DBElement id="113" URI="http://imsat.spb.ru/db/sutGraph/priem_sdacha" Версия="1.1" Описание="Приемо-сдаточные операции" duration="16" x="967" y="349.7001649455568">
+<bsl:etext x="20" y="-5" class="fnt1 fmt1" e:Имя="Текст">П-С</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="115" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1017" y="350.0384805643919"/>
+<bsl:DBElement id="116" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1067" y="350.3608506422325">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="118" URI="http://imsat.spb.ru/db/sutGraph/priem_sdacha" Версия="1.1" Описание="Приемо-сдаточные операции" duration="16" x="1062" y="384.0251072919222">
+<bsl:etext x="20" y="-5" class="fnt1 fmt1" e:Имя="Текст">П-С</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="119" URI="http://imsat.spb.ru/db/sutGraph/uncoupling_man" Версия="1.1" Описание="Отцепка/прицепка маневрового локомотива" x="1102" y="384.1649854107567"/>
+<bsl:DBElement id="120" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1112" y="384.3634229107574"/>
+<bsl:DBElement id="121" URI="http://imsat.spb.ru/db/sutGraph/manevry" Версия="1.1" Описание="Маневровая работа" duration="20" x="1202" y="385.4217562440906">
+<bsl:etext x="25" y="-13" class="fnt1 fmt1" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="122" URI="http://imsat.spb.ru/db/sutGraph/vygruzka" Версия="1.1" Описание="Выгрузка" duration="120" x="761.9999999999995" y="384.135596667103"/>
+<bsl:DBElement id="123" URI="http://imsat.spb.ru/db/sutGraph/arrival" Версия="1.1" Описание="Прибытие" x="601.9999999999998" y="142.1350273520864">
+<bsl:etext x="0" y="-5" class="fnt1 fmt2" e:Имя="Номер поезда">2005</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="124" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="616.9999999999997" y="142.4496680504092"/>
+<bsl:DBElement id="126" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="631.9999999999997" y="142.2944204365773"/>
+<bsl:DBElement id="127" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="616.9999999999998" y="430.4999999999999"/>
+<bsl:DBElement id="128" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="641.9999999999998" y="142.2622645686384">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="129" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="726.9999999999997" y="142.4855067561383"/>
+<bsl:DBElement id="130" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="741.9999999999997" y="142.7087489436385"/>
+<bsl:DBElement id="131" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="741.9999999999998" y="415.4999999999999"/>
+<bsl:DBElement id="132" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="776.9999999999998" y="142.8203700373884"/>
+<bsl:DBElement id="133" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="776.9999999999998" y="430.4999999999999"/>
+<bsl:DBElement id="134" URI="http://imsat.spb.ru/db/sutGraph/departure" Версия="1.1" Описание="Отправление" x="791.9999999999998" y="142.5971278498883">
+<bsl:etext x="15" y="-5" class="fnt1 fmt3" e:Имя="Номер поезда">2205</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="135" URI="http://imsat.spb.ru/db/sutGraph/arrival" Версия="1.1" Описание="Прибытие" x="507.0000000000001" y="202.1825447817047">
+<bsl:etext x="0" y="-5" class="fnt1 fmt2" e:Имя="Номер поезда">2007</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="136" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="521.9999999999998" y="202.2255021558216"/>
+<bsl:DBElement id="137" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="536.9999999999997" y="202.3419378661957"/>
+<bsl:DBElement id="138" URI="http://imsat.spb.ru/db/sutGraph/kom_osm" Версия="1.1" Описание="Коммерческий осмотр" duration="34" x="546.9999999999998" y="202.3097819982568">
+<bsl:etext x="42.5" y="-5" class="fnt1 fmt1" e:Имя="Текст">КО</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="139" URI="http://imsat.spb.ru/db/sutGraph/uncoupling" Версия="1.1" Описание="Отцепка/прицепка поездного локомотива" x="631.9999999999993" y="202.5330241857566"/>
+<bsl:DBElement id="140" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="646.9999999999997" y="202.7562663732568"/>
+<bsl:DBElement id="143" URI="http://imsat.spb.ru/db/sutGraph/SOT" Версия="1.1" Описание="Сокращенная проба тормозов" duration="14" x="646.9999999999998" y="415.4999999999999"/>
+<bsl:DBElement id="144" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="521.9999999999998" y="430.4999999999999"/>
+<bsl:DBElement id="160" URI="http://imsat.spb.ru/db/sutGraph/departure" Версия="1.1" Описание="Отправление" x="681.9999999999997" y="203.0851720661058">
+<bsl:etext x="15" y="-5" class="fnt1 fmt3" e:Имя="Номер поезда">2207</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="161" URI="http://imsat.spb.ru/db/sutGraph/arrival_gruz" Версия="1.1" Описание="Прибытие грузового поезда" x="127" y="140.1891914743612">
+<bsl:etext x="0" y="-5" class="fnt2 fmt2" e:Имя="Номер поезда">2001</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="162" URI="http://imsat.spb.ru/db/sutGraph/arrival_gruz" Версия="1.1" Описание="Прибытие грузового поезда" x="172" y="171.839089471394">
+<bsl:etext x="0" y="-5" class="fnt2 fmt2" e:Имя="Номер поезда">2003</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="164" URI="http://imsat.spb.ru/db/sutGraph/departure_gruz" Версия="1.1" Описание="Отправление грузового поезда" x="1402" y="202.3686755085328">
+<bsl:etext x="15" y="-5" class="fnt2 fmt3" e:Имя="Номер поезда">2201</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="165" URI="http://imsat.spb.ru/db/sutGraph/departure_gruz" Версия="1.1" Описание="Отправление грузового поезда" x="1537" y="231.9261543438113">
+<bsl:etext x="15" y="-5" class="fnt2 fmt3" e:Имя="Номер поезда">2203</bsl:etext>
+</bsl:DBElement>
+<bsl:DBElement id="166" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="142" y="430.4999999999999"/>
+<bsl:DBElement id="167" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="376.9999999999999" y="430.4999999999999"/>
+<bsl:DBElement id="168" URI="http://imsat.spb.ru/db/sutGraph/to" Версия="1.1" Описание="Техническое обслуживание вагонов" duration="46" x="167" y="415.4999999999999">
+<bsl:etext x="57.5" y="-5" class="fnt1 fmt1" e:Имя="Номер поезда"/>
+</bsl:DBElement>
+<bsl:DBElement id="169" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1387" y="430.4999999999999"/>
+<bsl:DBElement id="177" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1522" y="430.4999999999999"/>
+<bsl:DBElement id="179" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="477" y="430.5"/>
+<bsl:DBElement id="180" URI="http://imsat.spb.ru/db/sutGraph/prostoy" Версия="1.1" Описание="Простой" duration="10" x="442" y="139.4298491680205"/>
+<bsl:DBElement id="181" URI="http://imsat.spb.ru/db/sutGraph/prostoy" Версия="1.1" Описание="Простой" duration="10" x="1177" y="232.1722817604469"/>
+<bsl:DBElement id="182" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1152" y="430.5"/>
+<bsl:DBElement id="184" URI="http://imsat.spb.ru/db/sutGraph/prostoy" Версия="1.1" Описание="Простой" duration="10" x="1042" y="202.3614020184525"/>
+<bsl:DBElement id="185" URI="http://imsat.spb.ru/db/sutGraph/anchoring" Версия="1.1" Описание="Закрепление/Раскрепление" duration="6" x="1017" y="430.5"/>
+<Связи>
+<Связь т1="id(185)/LP1" т2="id(14)/signalist_183"/>
+<Связь т1="id(185)/LP2" т2="id(14)/signalist_186"/>
+<Связь т1="id(14)/4track_193" т2="id(184)/LP2"/>
+<Связь т1="id(14)/2track_78" т2="id(43)/LP1"/>
+<Связь т1="id(14)/2track_75" т2="id(41)/LP1"/>
+<Связь т1="id(14)/2track_88" т2="id(43)/LP2"/>
+<Связь т1="id(14)/2track_78" т2="id(41)/LP2"/>
+<Связь т1="id(14)/2track_73" т2="id(40)/LP1"/>
+<Связь т1="id(14)/2track_75" т2="id(40)/LP2"/>
+<Связь т1="id(14)/signalist_75" т2="id(179)/LP1"/>
+<Связь т1="id(14)/signalist_78" т2="id(179)/LP2"/>
+<Связь т1="id(14)/2track_11" т2="id(29)/LP1"/>
+<Связь т1="id(14)/2track_8" т2="id(22)/LP1"/>
+<Связь т1="id(14)/2track_11" т2="id(22)/LP2"/>
+<Связь т1="id(14)/2track_13" т2="id(25)/LP1"/>
+<Связь т1="id(14)/2track_36" т2="id(25)/LP2"/>
+<Связь т1="id(14)/2track_36" т2="id(27)/LP1"/>
+<Связь т1="id(14)/2track_53" т2="id(27)/LP2"/>
+<Связь т1="id(14)/2track_13" т2="id(29)/LP2"/>
+<Связь т1="id(14)/2track_53" т2="id(30)/LP1"/>
+<Связь т1="id(14)/2track_55" т2="id(30)/LP2"/>
+<Связь т1="id(14)/zavod1_71" т2="id(36)/LP1"/>
+<Связь т1="id(14)/2track_55" т2="id(31)/LP1"/>
+<Связь т1="id(14)/2track_58" т2="id(31)/LP2"/>
+<Связь т1="id(14)/2track_58" т2="id(33)/LP1"/>
+<Связь т1="id(14)/2track_68" т2="id(33)/LP2"/>
+<Связь т1="id(14)/zavod1_58" т2="id(34)/LP1"/>
+<Связь т1="id(14)/zavod1_68" т2="id(34)/LP2"/>
+<Связь т1="id(14)/zavod1_68" т2="id(35)/LP1"/>
+<Связь т1="id(14)/zavod1_71" т2="id(35)/LP2"/>
+<Связь т1="id(14)/zavod1_73" т2="id(36)/LP2"/>
+<Связь т1="id(14)/zavod1_73" т2="id(37)/LP1"/>
+<Связь т1="id(14)/zavod1_163" т2="id(37)/LP2"/>
+<Связь т1="id(14)/zavod2_87" т2="id(46)/LP1"/>
+<Связь т1="id(14)/zavod2_74" т2="id(44)/LP1"/>
+<Связь т1="id(14)/zavod2_84" т2="id(44)/LP2"/>
+<Связь т1="id(14)/zavod2_84" т2="id(45)/LP1"/>
+<Связь т1="id(14)/zavod2_87" т2="id(45)/LP2"/>
+<Связь т1="id(14)/zavod2_89" т2="id(46)/LP2"/>
+<Связь т1="id(14)/zavod1_171" т2="id(50)/LP1"/>
+<Связь т1="id(14)/zavod2_89" т2="id(47)/LP1"/>
+<Связь т1="id(14)/zavod2_179" т2="id(47)/LP2"/>
+<Связь т1="id(14)/zavod1_163" т2="id(48)/LP1"/>
+<Связь т1="id(14)/zavod1_171" т2="id(48)/LP2"/>
+<Связь т1="id(14)/zavod2_179" т2="id(49)/LP1"/>
+<Связь т1="id(14)/zavod2_187" т2="id(49)/LP2"/>
+<Связь т1="id(14)/zavod1_173" т2="id(50)/LP2"/>
+<Связь т1="id(14)/zavod2_187" т2="id(53)/LP1"/>
+<Связь т1="id(14)/zavod1_173" т2="id(51)/LP1"/>
+<Связь т1="id(14)/zavod1_176" т2="id(51)/LP2"/>
+<Связь т1="id(14)/zavod1_176" т2="id(52)/LP1"/>
+<Связь т1="id(14)/zavod1_186" т2="id(52)/LP2"/>
+<Связь т1="id(14)/zavod2_189" т2="id(53)/LP2"/>
+<Связь т1="id(14)/4track_186" т2="id(59)/LP1"/>
+<Связь т1="id(14)/zavod2_189" т2="id(54)/LP1"/>
+<Связь т1="id(14)/zavod2_192" т2="id(54)/LP2"/>
+<Связь т1="id(14)/zavod2_201" т2="id(55)/LP1"/>
+<Связь т1="id(14)/zavod2_211" т2="id(55)/LP2"/>
+<Связь т1="id(14)/4track_173" т2="id(56)/LP1"/>
+<Связь т1="id(14)/4track_183" т2="id(56)/LP2"/>
+<Связь т1="id(14)/4track_183" т2="id(57)/LP1"/>
+<Связь т1="id(14)/4track_186" т2="id(57)/LP2"/>
+<Связь т1="id(14)/4track_188" т2="id(59)/LP2"/>
+<Связь т1="id(14)/4track_206" т2="id(63)/LP1"/>
+<Связь т1="id(14)/4track_193" т2="id(60)/LP1"/>
+<Связь т1="id(14)/4track_203" т2="id(60)/LP2"/>
+<Связь т1="id(14)/4track_203" т2="id(61)/LP1"/>
+<Связь т1="id(14)/4track_206" т2="id(61)/LP2"/>
+<Связь т1="id(14)/4track_208" т2="id(63)/LP2"/>
+<Связь т1="id(14)/4track_248" т2="id(67)/LP1"/>
+<Связь т1="id(14)/4track_208" т2="id(64)/LP1"/>
+<Связь т1="id(14)/4track_231" т2="id(64)/LP2"/>
+<Связь т1="id(14)/4track_231" т2="id(66)/LP1"/>
+<Связь т1="id(14)/4track_248" т2="id(66)/LP2"/>
+<Связь т1="id(14)/4track_250" т2="id(67)/LP2"/>
+<Связь т1="id(14)/3track_20" т2="id(77)/LP1"/>
+<Связь т1="id(14)/4track_250" т2="id(68)/LP1"/>
+<Связь т1="id(14)/4track_257" т2="id(68)/LP2"/>
+<Связь т1="id(14)/4track_257" т2="id(70)/LP1"/>
+<Связь т1="id(14)/4track_260" т2="id(70)/LP2"/>
+<Связь т1="id(14)/3track_17" т2="id(74)/LP1"/>
+<Связь т1="id(14)/3track_20" т2="id(74)/LP2"/>
+<Связь т1="id(14)/3track_22" т2="id(75)/LP1"/>
+<Связь т1="id(14)/3track_45" т2="id(75)/LP2"/>
+<Связь т1="id(14)/3track_45" т2="id(76)/LP1"/>
+<Связь т1="id(14)/3track_62" т2="id(76)/LP2"/>
+<Связь т1="id(14)/3track_22" т2="id(77)/LP2"/>
+<Связь т1="id(14)/3track_62" т2="id(78)/LP1"/>
+<Связь т1="id(14)/3track_64" т2="id(78)/LP2"/>
+<Связь т1="id(14)/5track_213" т2="id(94)/LP1"/>
+<Связь т1="id(14)/3track_64" т2="id(79)/LP1"/>
+<Связь т1="id(14)/3track_67" т2="id(79)/LP2"/>
+<Связь т1="id(14)/3track_67" т2="id(80)/LP1"/>
+<Связь т1="id(14)/3track_77" т2="id(80)/LP2"/>
+<Связь т1="id(14)/signalist_64" т2="id(84)/LP1"/>
+<Связь т1="id(14)/signalist_70" т2="id(84)/LP2"/>
+<Связь т1="id(14)/signalist_17" т2="id(86)/LP1"/>
+<Связь т1="id(14)/signalist_23" т2="id(86)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_22" т2="id(87)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_68" т2="id(87)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_250" т2="id(88)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_264" т2="id(88)/LP2"/>
+<Связь т1="id(14)/signalist_203" т2="id(90)/LP1"/>
+<Связь т1="id(14)/signalist_209" т2="id(90)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_208" т2="id(91)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_254" т2="id(91)/LP2"/>
+<Связь т1="id(14)/5track_200" т2="id(92)/LP1"/>
+<Связь т1="id(14)/5track_210" т2="id(92)/LP2"/>
+<Связь т1="id(14)/5track_210" т2="id(93)/LP1"/>
+<Связь т1="id(14)/5track_213" т2="id(93)/LP2"/>
+<Связь т1="id(14)/5track_215" т2="id(94)/LP2"/>
+<Связь т1="id(14)/5track_233" т2="id(97)/LP1"/>
+<Связь т1="id(14)/5track_220" т2="id(95)/LP1"/>
+<Связь т1="id(14)/5track_230" т2="id(95)/LP2"/>
+<Связь т1="id(14)/5track_230" т2="id(96)/LP1"/>
+<Связь т1="id(14)/5track_233" т2="id(96)/LP2"/>
+<Связь т1="id(14)/5track_235" т2="id(97)/LP2"/>
+<Связь т1="id(14)/5track_275" т2="id(100)/LP1"/>
+<Связь т1="id(14)/5track_235" т2="id(98)/LP1"/>
+<Связь т1="id(14)/5track_258" т2="id(98)/LP2"/>
+<Связь т1="id(14)/5track_258" т2="id(99)/LP1"/>
+<Связь т1="id(14)/5track_275" т2="id(99)/LP2"/>
+<Связь т1="id(14)/5track_277" т2="id(100)/LP2"/>
+<Связь т1="id(14)/zavod3_81" т2="id(111)/LP1"/>
+<Связь т1="id(14)/5track_277" т2="id(101)/LP1"/>
+<Связь т1="id(14)/5track_284" т2="id(101)/LP2"/>
+<Связь т1="id(14)/5track_284" т2="id(102)/LP1"/>
+<Связь т1="id(14)/5track_287" т2="id(102)/LP2"/>
+<Связь т1="id(14)/signalist_283" т2="id(104)/LP1"/>
+<Связь т1="id(14)/signalist_289" т2="id(104)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_277" т2="id(105)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_291" т2="id(105)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_235" т2="id(106)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_281" т2="id(106)/LP2"/>
+<Связь т1="id(14)/signalist_230" т2="id(107)/LP1"/>
+<Связь т1="id(14)/signalist_236" т2="id(107)/LP2"/>
+<Связь т1="id(14)/signalist_213" т2="id(182)/LP2"/>
+<Связь т1="id(14)/signalist_210" т2="id(182)/LP1"/>
+<Связь т1="id(14)/zavod3_67" т2="id(109)/LP1"/>
+<Связь т1="id(14)/zavod3_77" т2="id(109)/LP2"/>
+<Связь т1="id(14)/zavod3_78" т2="id(110)/LP1"/>
+<Связь т1="id(14)/zavod3_81" т2="id(110)/LP2"/>
+<Связь т1="id(14)/zavod3_83" т2="id(111)/LP2"/>
+<Связь т1="id(14)/zavod4_200" т2="id(119)/LP1"/>
+<Связь т1="id(14)/zavod3_173" т2="id(113)/LP1"/>
+<Связь т1="id(14)/zavod3_181" т2="id(113)/LP2"/>
+<Связь т1="id(14)/zavod3_183" т2="id(115)/LP1"/>
+<Связь т1="id(14)/zavod3_186" т2="id(115)/LP2"/>
+<Связь т1="id(14)/zavod3_193" т2="id(116)/LP1"/>
+<Связь т1="id(14)/zavod3_203" т2="id(116)/LP2"/>
+<Связь т1="id(14)/zavod4_192" т2="id(118)/LP1"/>
+<Связь т1="id(14)/zavod4_200" т2="id(118)/LP2"/>
+<Связь т1="id(14)/zavod4_202" т2="id(119)/LP2"/>
+<Связь т1="id(14)/2track_100" т2="id(123)/LP1"/>
+<Связь т1="id(14)/zavod4_202" т2="id(120)/LP1"/>
+<Связь т1="id(14)/zavod4_205" т2="id(120)/LP2"/>
+<Связь т1="id(14)/zavod4_220" т2="id(121)/LP1"/>
+<Связь т1="id(14)/zavod4_230" т2="id(121)/LP2"/>
+<Связь т1="id(14)/zavod4_132" т2="id(122)/LP1"/>
+<Связь т1="id(14)/zavod4_192" т2="id(122)/LP2"/>
+<Связь т1="id(14)/2track_103" т2="id(123)/LP2"/>
+<Связь т1="id(14)/2track_106" т2="id(126)/LP1"/>
+<Связь т1="id(14)/2track_103" т2="id(124)/LP1"/>
+<Связь т1="id(14)/2track_106" т2="id(124)/LP2"/>
+<Связь т1="id(14)/2track_108" т2="id(126)/LP2"/>
+<Связь т1="id(14)/2track_125" т2="id(129)/LP1"/>
+<Связь т1="id(14)/signalist_103" т2="id(127)/LP1"/>
+<Связь т1="id(14)/signalist_109" т2="id(127)/LP2"/>
+<Связь т1="id(14)/2track_108" т2="id(128)/LP1"/>
+<Связь т1="id(14)/2track_125" т2="id(128)/LP2"/>
+<Связь т1="id(14)/2track_127" т2="id(129)/LP2"/>
+<Связь т1="id(14)/2track_138" т2="id(134)/LP1"/>
+<Связь т1="id(14)/2track_128" т2="id(130)/LP1"/>
+<Связь т1="id(14)/2track_135" т2="id(130)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_128" т2="id(131)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_142" т2="id(131)/LP2"/>
+<Связь т1="id(14)/2track_135" т2="id(132)/LP1"/>
+<Связь т1="id(14)/2track_138" т2="id(132)/LP2"/>
+<Связь т1="id(14)/signalist_135" т2="id(133)/LP1"/>
+<Связь т1="id(14)/signalist_141" т2="id(133)/LP2"/>
+<Связь т1="id(14)/2track_141" т2="id(134)/LP2"/>
+<Связь т1="id(14)/4track_81" т2="id(135)/LP1"/>
+<Связь т1="id(14)/4track_84" т2="id(135)/LP2"/>
+<Связь т1="id(14)/4track_87" т2="id(137)/LP1"/>
+<Связь т1="id(14)/4track_84" т2="id(136)/LP1"/>
+<Связь т1="id(14)/4track_87" т2="id(136)/LP2"/>
+<Связь т1="id(14)/4track_89" т2="id(137)/LP2"/>
+<Связь т1="id(14)/4track_106" т2="id(139)/LP1"/>
+<Связь т1="id(14)/4track_89" т2="id(138)/LP1"/>
+<Связь т1="id(14)/4track_106" т2="id(138)/LP2"/>
+<Связь т1="id(14)/4track_108" т2="id(139)/LP2"/>
+<Связь т1="id(14)/4track_116" т2="id(160)/LP1"/>
+<Связь т1="id(14)/4track_109" т2="id(140)/LP1"/>
+<Связь т1="id(14)/4track_116" т2="id(140)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_109" т2="id(143)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_123" т2="id(143)/LP2"/>
+<Связь т1="id(14)/signalist_84" т2="id(144)/LP1"/>
+<Связь т1="id(14)/signalist_90" т2="id(144)/LP2"/>
+<Связь т1="id(14)/4track_119" т2="id(160)/LP2"/>
+<Связь т1="id(14)/2track_5" т2="id(161)/LP1"/>
+<Связь т1="id(14)/2track_8" т2="id(161)/LP2"/>
+<Связь т1="id(14)/3track_14" т2="id(162)/LP1"/>
+<Связь т1="id(14)/3track_17" т2="id(162)/LP2"/>
+<Связь т1="id(14)/4track_260" т2="id(164)/LP1"/>
+<Связь т1="id(14)/4track_263" т2="id(164)/LP2"/>
+<Связь т1="id(14)/5track_287" т2="id(165)/LP1"/>
+<Связь т1="id(14)/5track_290" т2="id(165)/LP2"/>
+<Связь т1="id(14)/signalist_8" т2="id(166)/LP1"/>
+<Связь т1="id(14)/signalist_14" т2="id(166)/LP2"/>
+<Связь т1="id(14)/signalist_55" т2="id(167)/LP1"/>
+<Связь т1="id(14)/signalist_61" т2="id(167)/LP2"/>
+<Связь т1="id(14)/ptoBrigade_13" т2="id(168)/LP1"/>
+<Связь т1="id(14)/ptoBrigade_59" т2="id(168)/LP2"/>
+<Связь т1="id(14)/signalist_257" т2="id(169)/LP1"/>
+<Связь т1="id(14)/signalist_263" т2="id(169)/LP2"/>
+<Связь т1="id(14)/signalist_284" т2="id(177)/LP1"/>
+<Связь т1="id(14)/signalist_290" т2="id(177)/LP2"/>
+<Связь т1="id(14)/2track_68" т2="id(180)/LP1"/>
+<Связь т1="id(14)/2track_73" т2="id(180)/LP2"/>
+<Связь т1="id(14)/5track_220" т2="id(181)/LP2"/>
+<Связь т1="id(14)/5track_215" т2="id(181)/LP1"/>
+<Связь т1="id(14)/4track_188" т2="id(184)/LP1"/>
+</Связи>
+</Лист>
+</Листы>
+</Документ>

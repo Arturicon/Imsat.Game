@@ -1,0 +1,50 @@
+﻿<metro:MetroWindow x:Class="Imsat.Game.WpfPresentation.Win_Media"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Imsat.Game.WpfPresentation.View"
+        xmlns:metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        mc:Ignorable="d"
+        Title="Критическая ошибка" Height="650" Width="1100" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"   
+                   WindowState="Maximized"
+                   WindowStyle="None"
+        Topmost="True">
+    
+    <!--<metro:MetroWindow.Resources>
+        <Style x:Key="blink">
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Window.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(Image.Opacity)"
+							   BeginTime="0:0:0" Duration="0:0:0.5"
+							   From="1.0" To="0.2" RepeatBehavior="Forever" AutoReverse="True"/>
+
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </metro:MetroWindow.Resources>-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="red">
+            <TextBlock FontSize="45" Margin="15" HorizontalAlignment="Center" Text="{Binding Mistake}"/>
+        </Border>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.1*"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="0.1*"/>
+            </Grid.ColumnDefinitions>
+            <!--<Image Grid.Column="0" Source="/Samples/Images/download.jpg" Stretch="Fill" Style="{StaticResource blink}"/>-->
+            <MediaElement Grid.Column="1"  Source="{Binding VideoPath}" Stretch="Fill" LoadedBehavior="Play" MediaEnded="mePlayer_MediaEnded" MediaFailed="mePlayer_MediaFailed" Name="mePlayer" />
+            <!--<Image Grid.Column="2" Source="/Samples/Images/download.jpg" Stretch="Fill" Style="{StaticResource blink}"/>-->
+        </Grid>
+    </Grid>
+</metro:MetroWindow>

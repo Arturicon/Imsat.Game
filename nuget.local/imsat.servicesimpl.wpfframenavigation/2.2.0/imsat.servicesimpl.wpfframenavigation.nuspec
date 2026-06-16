@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.ServicesImpl.WpfFrameNavigation</id>
+    <version>2.2.0</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Services</projectUrl>
+    <description>Implementats INavigation service using Wpf Frame control</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.1">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Controls.Wpf.General" version="1.1.7" exclude="Build,Analyzers" />
+        <dependency id="Imsat.Mvvm.BreadCrumbViewModel" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework=".NETCoreApp3.1">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+      <group targetFramework=".NETFramework4.5" />
+      <group targetFramework=".NETFramework4.6.1" />
+    </frameworkReferences>
+  </metadata>
+</package>

@@ -1,0 +1,193 @@
+default:
+  image: docker:24.0.6
+  services:
+    - docker:24.0.6-dind
+  before_script:
+    - docker info
+
+stages:
+  - build
+  - validate
+  - plan
+  - apply
+
+
+docker-build:
+  stage: build
+  only:
+    variables:
+      - $CI_COMMIT_TAG =~ /^i-game\/\S*$/
+  services:
+    - docker:dind
+  before_script:
+    - export VERSION="${CI_COMMIT_TAG#i-game\/}"
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - RUN apt-get update -y && apt-get upgrade -y pip && pip install --upgrade pip
+  # Default branch leaves tag empty (= latest tag)
+  # All other branches are tagged with the escaped branch name (commit ref slug)
+  script:
+    - docker build --progress=plain --no-cache --pull -t "$CI_REGISTRY_IMAGE:${VERSION}" .
+    - docker push "$CI_REGISTRY_IMAGE:${VERSION}"
+  tags:
+  - docker
+
+docker-build-yc:
+  stage: build
+  only:
+    variables:
+      - $CI_COMMIT_TAG =~ /^i-game\/\S*$/
+  services:
+    - docker:dind
+  before_script:
+    - echo "$DOCKER_REGISTRY_KEY_YC" | docker login --username json_key --password-stdin cr.yandex
+    - export VERSION="${CI_COMMIT_TAG#i-game\/}"
+    - echo "$VERSION"
+  # Default branch leaves tag empty (= latest tag)
+  # All other branches are tagged with the escaped branch name (commit ref slug)
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE_YC:${VERSION}" .
+    - docker push "$CI_REGISTRY_IMAGE_YC:${VERSION}"
+  # Run this job in a branch where a Dockerfile exists
+  tags:
+  - docker
+  dependencies:
+    - docker-build
+
+validate_job:
+  stage: validate
+  only:
+    variables:
+      - $CI_COMMIT_TAG =~ /^i-game\/\S*$/
+  script:
+    - terraform validate
+  before_script:
+    - |
+      cd iac
+      cat <<EOF >>~/.terraformrc
+      provider_installation {
+        network_mirror {
+          url = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
+      }
+      EOF
+    - |
+      cat <<EOF >config.s3.tfbackend 
+      access_key="$ACCESS_KEY"
+      secret_key="$SECRET_KEY"
+      EOF
+    - | 
+      cat <<EOF >backend.secret.auto.tfvars.json 
+      {
+        "backend_access_key": "$ACCESS_KEY",
+        "backend_secret_key": "$SECRET_KEY"
+      }
+      EOF
+    - echo "$YC_KEY" > key.json
+    - terraform init -backend-config=config.s3.tfbackend  
+  image:
+    name: hashicorp/terraform:1.8.2
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  tags:
+  - docker
+  dependencies:
+    - docker-build-yc
+
+plan_job:
+  stage: plan
+  only:
+    variables:
+      - $CI_COMMIT_TAG =~ /^i-game\/\S*$/
+  script:
+    - terraform plan -out="planfile"
+  artifacts:
+    paths:
+     - iac/planfile
+  before_script:
+    - |
+      cd iac
+      cat <<EOF >>~/.terraformrc
+      provider_installation {
+        network_mirror {
+          url = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
+      }
+      EOF
+    - |
+      cat <<EOF >config.s3.tfbackend 
+      access_key="$ACCESS_KEY"
+      secret_key="$SECRET_KEY"
+      EOF
+    - | 
+      cat <<EOF >backend.secret.auto.tfvars.json 
+      {
+        "backend_access_key": "$ACCESS_KEY",
+        "backend_secret_key": "$SECRET_KEY"
+      }
+      EOF
+    - echo "$YC_KEY" > key.json
+    - terraform init -backend-config=config.s3.tfbackend  
+  image:
+    name: hashicorp/terraform:1.8.2
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  tags:
+  - docker
+  dependencies:
+    - validate_job
+
+apply:
+  stage: apply
+  only:
+    variables:
+      - $CI_COMMIT_TAG =~ /^i-game\/\S*$/
+  script: 
+    - terraform apply -auto-approve "planfile"
+  when: manual
+  before_script:
+    - |
+      cd iac
+      cat <<EOF >>~/.terraformrc
+      provider_installation {
+        network_mirror {
+          url = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
+      }
+      EOF
+    - |
+      cat <<EOF >config.s3.tfbackend 
+      access_key="$ACCESS_KEY"
+      secret_key="$SECRET_KEY"
+      EOF
+    - | 
+      cat <<EOF >backend.secret.auto.tfvars.json 
+      {
+        "backend_access_key": "$ACCESS_KEY",
+        "backend_secret_key": "$SECRET_KEY"
+      }
+      EOF
+    - echo "$YC_KEY" > key.json
+    - terraform init -backend-config=config.s3.tfbackend  
+  image:
+    name: hashicorp/terraform:1.8.2
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  tags:
+  - docker
+  dependencies:
+    - plan_job

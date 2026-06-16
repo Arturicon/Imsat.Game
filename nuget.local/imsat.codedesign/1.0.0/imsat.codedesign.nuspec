@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.CodeDesign</id>
+    <version>1.0.0</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Ex40</projectUrl>
+    <description>Code design helper lib. Migrated from Imsat.PowerPack</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0">
+        <dependency id="Imsat.Debug" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Debug" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Debug" version="1.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

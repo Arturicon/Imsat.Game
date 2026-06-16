@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.ServicesImpl.ProgressViewModel</id>
+    <version>2.2.0</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Services</projectUrl>
+    <description>Progress Service implementation using Galasoft Mvvm Pattern</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="MvvmLightLibs" version="5.4.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="CommunityToolkit.Mvvm" version="7.0.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Imsat.Services" version="2.2.0" exclude="Build,Analyzers" />
+        <dependency id="CommunityToolkit.Mvvm" version="7.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Imsat.PowerPack.Collections</id>
+    <version>1.2.1</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Ex40</projectUrl>
+    <description>Collections migrated from Imsat.PowerPack</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0" />
+      <group targetFramework=".NETFramework4.5" />
+      <group targetFramework=".NETStandard2.0" />
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>1859c111-8576-4b13-9c0f-4a74dd90a70f</UserSecretsId>
+    <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
+	  <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Mapster" Version="10.0.7" />
+		<PackageReference Include="Mapster.DependencyInjection" Version="10.0.7" />
+		<PackageReference Include="Minio" Version="4.0.7" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="6.0.33" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.16" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.25" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.25" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.25" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.25">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="6.0.25" />
+		<PackageReference Include="Microsoft.Extensions.Primitives" Version="6.0.0" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.19.4" />
+		<PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="2.1.175" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="6.0.22" />
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="6.0.0" />
+		<PackageReference Include="Imsat.Vtd.NodeJsNative" Version="1.4.5.3" />
+
+		<PackageReference Include="Imsat.Formats.Udx" Version="1.0.18" />
+		<PackageReference Include="IMSAT.Ungred.Extencions.Core" Version="1.1.7" />
+		<PackageReference Include="Interop.ashapes" Version="1.0.1" />
+		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+
+	</ItemGroup>
+	
+	<ItemGroup>
+		<Content Update="wwwroot\lib\**">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="TestProject" />
+	</ItemGroup>
+	<ItemGroup>
+	  <EditorConfigFiles Remove="C:\Users\grigoryan\source\repos\insat.game\Imsat.Game.Server\.editorconfig" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Include="C:\Users\grigoryan\source\repos\insat.game\Imsat.Game.Server\.editorconfig" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Imsat.Game.DTO\Imsat.Game.DTO.csproj" />
+	</ItemGroup>
+	<!--<ItemGroup>
+	  <Reference Include="Imsat.Api.NodejsSqlProxy">
+	    <HintPath>bin\Debug\Imsat.Api.NodejsSqlProxy.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Imsat.Vtd.NodeJsNative">
+	    <HintPath>bin\Debug\Imsat.Vtd.NodeJsNative.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Imsat.Vtd.Workaround">
+	    <HintPath>bin\Debug\Imsat.Vtd.Workaround.dll</HintPath>
+	  </Reference>
+	</ItemGroup>-->
+
+</Project>

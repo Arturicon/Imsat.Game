@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Progress.Functional</id>
+    <version>1.0.1</version>
+    <authors>Ivan Ushakov (Imsat)</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://gitlab.sintez-at.ru/wsn/Imsat.Progress.Functional</projectUrl>
+    <description>Библиотека для работы с прогрессом в фунциональном стиле. Методы расширения для работы с функциями Action&lt;double,string&gt;, где double - от 0 до 1 - значение прогесса, string - сообщение об операции</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.0" />
+      <group targetFramework=".NETStandard2.0" />
+    </dependencies>
+  </metadata>
+</package>

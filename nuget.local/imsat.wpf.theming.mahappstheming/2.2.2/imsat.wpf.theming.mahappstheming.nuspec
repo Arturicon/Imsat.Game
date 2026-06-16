@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Imsat.Wpf.Theming.MahappsTheming</id>
+    <version>2.2.2</version>
+    <authors>Imsat (Ivan Ushakov)</authors>
+    <description>Базовые стили (размеры шрифтов, иконок) для WPF приложений с интеграцией в библиотеку MahappsMetro</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.5.2">
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6">
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.1">
+        <dependency id="MahApps.Metro" version="2.4.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework=".NETCoreApp3.1">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+      <group targetFramework=".NETFramework4.5.2" />
+      <group targetFramework=".NETFramework4.6" />
+      <group targetFramework=".NETFramework4.6.1" />
+    </frameworkReferences>
+  </metadata>
+</package>
